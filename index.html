@@ -7,8 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
-header{padding:8px 12px;background:#111827;border-bottom:1px solid #1f2937;display:flex;flex-direction:column;gap:6px}
-h1{font-size:1rem;color:#f8fafc}
+header{padding:6px 12px;background:#111827;border-bottom:1px solid #1f2937;display:flex;flex-direction:column;gap:4px}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .lbl{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
 button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 9px;border-radius:6px;cursor:pointer;font-size:.76rem}
@@ -41,8 +40,9 @@ header.leg .key{display:flex}
 #meta{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#38bdf8}
 .title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
 #title{font-size:.98rem;font-weight:700;color:#fff}
-.wiki-link{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;color:#7dd3fc;background:#0f172a;border:1px solid #1e3a5f;padding:2px 7px;border-radius:999px;text-decoration:none}
-.wiki-link:hover{background:#172554;color:#e0f2fe;border-color:#38bdf8}
+#title a{color:inherit;text-decoration:none}
+#title a[href]{text-decoration:underline;text-decoration-color:#38bdf8;text-underline-offset:3px}
+#title a[href]:hover,#title a[href]:focus-visible{color:#7dd3fc}
 .formula-box{margin-top:6px;padding:6px 9px;background:#090d16;border-left:3px solid #38bdf8;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;color:#bae6fd;line-height:1.45}
 .math-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .math-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:4px 14px}
@@ -62,8 +62,6 @@ header.leg .key{display:flex}
 .pop-sections ul{margin:0;padding-left:16px}.pop-sections li{margin:1px 0}
 .sub-group{margin-top:7px;font-weight:700;color:#38bdf8}
 .sub-ev{margin-top:3px}
-.sub-wiki{margin-left:5px;font-size:.72rem;color:#7dd3fc;text-decoration:none}
-.sub-wiki:hover{text-decoration:underline}
 .sub-ev-link{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:3px}
 .sub-ev-link:hover,.sub-ev-link:focus-visible{color:#e0f2fe;text-decoration:underline;outline:none}
 .sub-ev-link:focus-visible{box-shadow:0 0 0 2px #1d4ed8}
@@ -82,18 +80,17 @@ header.leg .key{display:flex}
   #panel-media.both svg{max-height:58px}
   #panel-media .media-text{flex:1;min-width:0}
 }
-@media(max-width:600px){h1{font-size:.9rem}button{padding:4px 7px;font-size:.72rem}}
+@media(max-width:600px){button{padding:4px 7px;font-size:.72rem}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Tree of Time: Universe → Life → Humans → Technology</h1>
   <div class="row" id="views"><span class="lbl">View</span></div>
   <div class="row">
     <span class="lbl">Scale</span>
     <button data-scale="era">Eras</button><button data-scale="lin">Linear</button><button data-scale="log">Log</button>
-    <button id="minor">Detail: OFF</button>
-    <button id="zin" aria-label="Zoom in">Zoom +</button><button id="zout" aria-label="Zoom out">Zoom −</button>
+    <button id="minor" aria-pressed="false">Detail</button>
+    <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
   </div>
   <div class="key">
     <span>━ lineage</span><span>│ branches from</span><span>┊ merger / gene flow</span><span style="color:#f87171">✕ ends / extinct</span><span>╌ forecast</span><span style="color:#f6ad55">● continents</span><span style="color:#7dd3fc">● atmosphere &amp; climate</span>
@@ -110,7 +107,7 @@ header.leg .key{display:flex}
   <div id="panel-body">
     <div id="panel-media" aria-label="Diagram"></div>
     <div id="panel-content">
-      <div class="title-line"><div id="title">Tap a dot or a line</div><a id="wiki" class="wiki-link" target="_blank" rel="noopener noreferrer" style="display:none">Wikipedia ↗</a></div>
+      <div class="title-line"><div id="title"><a id="wiki" target="_blank" rel="noopener noreferrer">Tap a dot or a line</a></div></div>
       <div id="desc">Each horizontal line is a lineage. It forks from its parent, and stops with a red ✕ when it dies out. The default “Eras” scale gives each era equal width, so spacing is not proportional to time; switch to Linear to see true proportions. In the Eras scale, each era is shaded by how many years it spans. Ages are approximate, and deep-time ages and branch points are the least certain.</div>
       <div id="formula" class="formula-box" style="display:none"></div>
       <div id="panel-extras"></div>
@@ -1980,7 +1977,6 @@ S("Wind turbines",{sketch:"wind",eq:"P = ½ ρ A v³ Cp   (Betz limit Cp ≤ 16/
 S("Hydroelectric dams",{sketch:"hydro",eq:"P = η ρ g Q h"});
 S("Rocket and spaceflight",{sketch:"rocket",eq:"Δv = v_e ln(m₀ / m_f)   (Tsiolkovsky 1903)"});
 S("Coal",{eq:"C + O₂ → CO₂ + heat   (≈ 29 MJ/kg)"});
-S("Electric light",{eq:"P = V·I   |   Stefan–Boltzmann: P = σ A T⁴ (filament ≈ 2500 K)"});
 S("Porcelain",{eq:"Al₂Si₂O₅(OH)₄ (kaolin) →(~1300 °C) mullite + glass + 2 H₂O"});
 S("Photography and motion pictures",{eq:"2 AgBr + hν → 2 Ag + Br₂   (latent image)"});
 S("Cheap steel",{eq:"C + O₂ → CO₂   |   Si + O₂ → SiO₂ (slag)   (carbon burned out of pig iron)"});
@@ -2970,7 +2966,7 @@ const S={
 };
 let legendOn=false;
 const VIEWS=[
-  ["All","log",Ga(13.8),0,null,true],["Cosmos","lin",Ga(14.5),Ga(-10)],["Life","lin",Ga(4.5),Ma(-150),"life"],  ["Animals","lin",Ma(720),Ma(-25),"ani"],["Humans","lin",Ma(7.6),ka(-300),"hom"],["Dispersal","lin",ka(100),0,"pop"],["Civilisation","lin",BCE(10000),CE(2040),"pop"],  ["Modern","lin",CE(1700),20,"foe"],["Future","log",CE(1900),3e14]];
+  ["All","log",Ga(13.8),0,null,true],["Cosmos","lin",Ga(14.5),Ga(-10)],["Life","lin",Ga(4.5),Ma(-150),"life"],  ["Animals","lin",Ma(720),Ma(-25),"ani"],["Humans","lin",Ma(7.6),ka(-300),"hom"],["Dispersal","lin",ka(100),0,"pop"],["Civilisation","lin",BCE(10000),CE(2040),"pop"],  ["Modern","lin",CE(1700),20,"foe"]];
 
 let scale="era",u0=0,u1=ANCH.length-1,showMinor=false,sel=null,hits=[],labelHits=[],lines=[],bandRects=[],groups=new Map(),rowY={},W=0,H=0,expanded=new Set(),subY={},ctrls=[],popOpen=false,showLinks=false;
 const $=id=>document.getElementById(id);
@@ -4023,12 +4019,11 @@ function show(item){
     :isB
       ?(b.band?"Rocks & deposits • main periods":`Lineage • from ${fmtLong(b.start)}${b.x?` • ended ~${fmtLong(b.end)}`:""}`)
       :`${b.name} • ${item.date}`;
-  $("title").textContent=isB||isBar?item.name:item.title;
-
   const wikiEl=$("wiki");
+  wikiEl.textContent=isB||isBar?item.name:item.title;
   const wHref=wikiUrl(item.wiki||b.wiki);
-  if(wHref){wikiEl.href=wHref;wikiEl.style.display="inline-flex"}
-  else{wikiEl.removeAttribute("href");wikiEl.style.display="none"}
+  if(wHref){wikiEl.href=wHref;wikiEl.title="Open on Wikipedia"}
+  else{wikiEl.removeAttribute("href");wikiEl.removeAttribute("title")}
 
   const mediaEl=$("panel-media");
   const sk=item.sketch?SKETCHES[item.sketch]:null;
@@ -4155,8 +4150,6 @@ function show(item){
       const go=document.createElement("button");go.type="button";go.className="sub-ev-link";
       go.textContent=`${e.title} (${e.date}): ${e.d}`;go.title=`Focus ${e.title} in the tree`;
       go.addEventListener("click",()=>focusEvent(e));row.appendChild(go);
-      const subHref=wikiUrl(e.wiki||B.find(x=>x.id===e.b)?.wiki);
-      if(subHref){const a=document.createElement("a");a.className="sub-wiki";a.href=subHref;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Wikipedia ↗";row.appendChild(a)}
       extras.appendChild(row);
     }
   }
@@ -4235,7 +4228,7 @@ tree.addEventListener("click",e=>{
 for(const [name,sc,a,b,focus,noRightPadding] of VIEWS){
   const btn=document.createElement("button");btn.textContent=name;btn.dataset.view=name;
   btn.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===btn));
-    if(focus==="pop"){popOpen=true;showMinor=true;$("minor").textContent="Detail: ON";$("minor").classList.add("active");layout()}
+    if(focus==="pop"){popOpen=true;showMinor=true;$("minor").classList.add("active");$("minor").setAttribute("aria-pressed","true");layout()}
     setWindow(sc,a,b,noRightPadding);draw();scroller.scrollTop=focus==="pop"?Math.max(0,(POPR?POPR.y0:0)-6):focus==="life"?(rowY.luca||0)-60:focus?(rowY[focus]||0)-60:0};
   $("views").appendChild(btn);
 }
@@ -4250,7 +4243,7 @@ document.querySelectorAll("[data-scale]").forEach(btn=>btn.onclick=()=>{
   const allViewActive=$("views").querySelector("[data-view=All]")?.classList.contains("active");
   setWindow(btn.dataset.scale,a,b,!!allViewActive);draw();
 });
-$("minor").onclick=()=>{showMinor=!showMinor;if(!showMinor)expanded.clear();$("minor").textContent="Detail: "+(showMinor?"ON":"OFF");$("minor").classList.toggle("active",showMinor);sel=null;layout()};
+$("minor").onclick=()=>{showMinor=!showMinor;if(!showMinor)expanded.clear();$("minor").setAttribute("aria-pressed",String(showMinor));$("minor").classList.toggle("active",showMinor);sel=null;layout()};
 $("zin").onclick=()=>zoom(1.4);$("zout").onclick=()=>zoom(1/1.4);
 $("fold").onclick=()=>{const c=$("panel").classList.toggle("collapsed");$("fold").textContent=c?"Show ▴":"Hide ▾";$("fold").setAttribute("aria-expanded",String(!c))};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
