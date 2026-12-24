@@ -15,7 +15,13 @@ button:hover{background:#334155;color:#fff}
 button.active{background:#2563eb;border-color:#3b82f6;color:#fff}
 .key{font-size:.72rem;color:#94a3b8;display:none;flex-wrap:wrap;gap:12px}
 header.leg .key{display:flex}
-#axis{display:block;width:100%;height:52px;background:#0b1120;border-bottom:1px solid #334155;flex-shrink:0}
+#axiswrap{position:relative;flex-shrink:0}
+#axis{display:block;width:100%;background:#0b1120;border-bottom:1px solid #334155}
+select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;font:inherit;font-size:.76rem;padding:2px 4px;cursor:pointer}
+#views button,#viewsel{height:24px}
+#views button{padding:0 8px;min-width:26px}
+#scalesel{position:absolute;left:6px;bottom:4px;height:22px;width:86px;padding:0 2px;font-size:.72rem}
+#eratip{position:absolute;top:100%;margin-top:3px;transform:translateX(-50%);z-index:5;white-space:nowrap;pointer-events:none;background:#1e293b;border:1px solid #475569;border-radius:5px;padding:3px 7px;font-size:.72rem;color:#f8fafc}
 #scroll{flex:1;min-height:120px;overflow-y:auto;overflow-x:hidden}
 #tree{display:block;width:100%;cursor:grab;touch-action:pan-y}
 #panel{background:#111827;border-top:2px solid #1e293b;padding:9px 12px;max-height:36dvh;overflow-y:auto}
@@ -38,11 +44,21 @@ header.leg .key{display:flex}
 #panel-content{flex:1;min-width:0}
 #head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
 #meta{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#38bdf8}
+#head{flex-wrap:nowrap!important;align-items:center!important}
+#meta{min-width:0}
+#head .row{gap:4px;flex-wrap:nowrap}
+#head button{height:17px;line-height:15px;padding:0 6px;font-size:.66rem;border-radius:4px;white-space:nowrap}
 .title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
 #title{font-size:.98rem;font-weight:700;color:#fff}
 #title a{color:inherit;text-decoration:none}
 #title a[href]{text-decoration:underline;text-decoration-color:#38bdf8;text-underline-offset:3px}
 #title a[href]:hover,#title a[href]:focus-visible{color:#7dd3fc}
+.eq-toggle{all:unset;display:block;width:100%;cursor:pointer}
+.eq-toggle::after{content:" ▸ steps";color:#7dd3fc;white-space:nowrap}
+.eq-toggle[aria-expanded="true"]::after{content:" ▾ steps"}
+.eq-toggle:hover{color:#e0f2fe}
+.eq-toggle:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.eq-steps{white-space:pre-line;margin-top:6px;padding-top:6px;border-top:1px solid #1e3a5f}
 .formula-box{margin-top:6px;padding:6px 9px;background:#090d16;border-left:3px solid #38bdf8;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;color:#bae6fd;line-height:1.45}
 .math-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .math-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:4px 14px}
@@ -85,11 +101,10 @@ header.leg .key{display:flex}
 </head>
 <body>
 <header>
-  <div class="row" id="views"><span class="lbl">View</span></div>
-  <div class="row">
-    <span class="lbl">Scale</span>
-    <button data-scale="era">Eras</button><button data-scale="lin">Linear</button><button data-scale="log">Log</button>
+  <div class="row" id="views">
+    <select id="viewsel" aria-label="View"><option value="" disabled hidden>View…</option></select>
     <button id="minor" aria-pressed="false">Detail</button>
+    <button id="legbtn" aria-pressed="false">Legend</button>
     <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
   </div>
   <div class="key">
@@ -100,7 +115,11 @@ header.leg .key{display:flex}
     <span>Year-axis fill = share of total axis span</span><span class="eragrad" aria-hidden="true"></span><span>0%</span><span class="eranote">→</span><span>100%</span><span class="eranote">Holocene split: 11.7 ka–1500 CE and 1500 CE–Now</span>
   </div>
 </header>
-<canvas id="axis"></canvas>
+<div id="axiswrap">
+  <canvas id="axis"></canvas>
+  <select id="scalesel" aria-label="Time scale"><option value="era">Eras</option><option value="lin">Linear</option><option value="log">Log</option></select>
+  <div id="eratip" role="status" hidden></div>
+</div>
 <div id="scroll"><canvas id="tree" role="img" aria-label="Branching timeline of the universe, life, humans and technology"></canvas></div>
 <div id="panel">
   <div id="head"><div id="meta">How to read</div><div class="row"><button id="fold" aria-expanded="true" aria-controls="panel-body">Hide ▾</button><button id="prev">‹ Earlier</button><button id="next">Later ›</button></div></div>
@@ -2965,6 +2984,47 @@ const S={
   log:{f:t=>Math.sign(t)*Math.log10(1+Math.abs(t)),inv:u=>Math.sign(u)*(10**Math.abs(u)-1)}
 };
 let legendOn=false;
+/* formulas for processes and physical laws */
+for(const [t,eq] of Object.entries({
+ "Solvay process":["2 NaCl + CaCO₃ → Na₂CO₃ + CaCl₂", "NaCl + NH₃ + CO₂ + H₂O → NaHCO₃↓ + NH₄Cl\n2 NaHCO₃ →(heat) Na₂CO₃ + H₂O + CO₂\nCaCO₃ →(heat) CaO + CO₂   |   CaO + H₂O → Ca(OH)₂\nCa(OH)₂ + 2 NH₄Cl → CaCl₂ + 2 NH₃ + 2 H₂O   (ammonia recycled)"],
+ "Bayer process":["2 Al(OH)₃ (from bauxite) → Al₂O₃ + 3 H₂O", "Al(OH)₃ + NaOH →(heat, pressure) NaAl(OH)₄\nNaAl(OH)₄ →(cool, seed) Al(OH)₃↓ + NaOH\n2 Al(OH)₃ →(~1100 °C) Al₂O₃ + 3 H₂O"],
+ "Contact process":["2 S + 3 O₂ + 2 H₂O → 2 H₂SO₄", "S + O₂ → SO₂\n2 SO₂ + O₂ ⇌ 2 SO₃   (V₂O₅ catalyst, ~450 °C)\nSO₃ + H₂SO₄ → H₂S₂O₇   |   H₂S₂O₇ + H₂O → 2 H₂SO₄"],
+ "Chlor-alkali electrolysis":["2 NaCl + 2 H₂O → 2 NaOH + Cl₂ + H₂", "Anode: 2 Cl⁻ → Cl₂ + 2 e⁻\nCathode: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻"],
+ "Basic oxygen steelmaking":"2 C + O₂ → 2 CO   |   Si + O₂ → SiO₂\n4 P + 5 O₂ → 2 P₂O₅   (oxides captured in lime-rich slag)",
+ "Electric arc furnace steelmaking":"Heat needed: Q = m (c ΔT + L_fusion)\nFeO + C → Fe + CO   (CO foams the slag)",
+ "Pottery":"Al₂Si₂O₅(OH)₄ (kaolinite) →(~500–700 °C) Al₂Si₂O₇ + 2 H₂O",
+ "Industrial fermentation and bioprocessing":"C₆H₁₂O₆ →(yeast) 2 C₂H₅OH + 2 CO₂",
+ "Celluloid":"[C₆H₇O₂(OH)₃]ₙ + 3n HNO₃ →(H₂SO₄) [C₆H₇O₂(ONO₂)₃]ₙ + 3n H₂O\n(celluloid uses a lower degree of nitration, plasticised with camphor)",
+ "Bakelite":"phenol + formaldehyde →(heat) cross-linked resin + H₂O",
+ "Polyethylene":"n CH₂=CH₂ → (−CH₂−CH₂−)ₙ",
+ "Polypropylene":"n CH₂=CH−CH₃ → [−CH₂−CH(CH₃)−]ₙ",
+ "Polyvinyl chloride (PVC)":"n CH₂=CHCl → (−CH₂−CHCl−)ₙ",
+ "PTFE (Teflon)":"n CF₂=CF₂ → (−CF₂−CF₂−)ₙ",
+ "Nylon":"Nylon 6,6: n H₂N(CH₂)₆NH₂ + n HOOC(CH₂)₄COOH →\n[−NH(CH₂)₆NH−CO(CH₂)₄CO−]ₙ + 2n H₂O",
+ "Polyurethane":"n OCN−R−NCO + n HO−R′−OH → [−CO−NH−R−NH−CO−O−R′−O−]ₙ",
+ "PLA and bioplastics":"n lactide (C₆H₈O₄) → [−O−CH(CH₃)−CO−]₂ₙ",
+ "Dynamite":"4 C₃H₅N₃O₉ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂   (nitroglycerin)",
+ "Combustion engine":"2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O   (octane)",
+ "Fossil-fuel engines":"Heat-engine limit: η ≤ 1 − T_cold / T_hot",
+ "Powered flight":"Lift L = ½ ρ v² S C_L",
+ "Chemical revolution":"Mass is conserved: 2 H₂ (4 g) + O₂ (32 g) → 2 H₂O (36 g)",
+ "Electrochemistry":"Zn + Cu²⁺ → Zn²⁺ + Cu   (E° ≈ 1.10 V)\nFaraday: m = Q M / (z F)",
+ "Catalysis and chemical kinetics":"Arrhenius: k = A e^(−Eₐ / RT)",
+ "Organic synthesis":"NH₄OCN →(heat) CO(NH₂)₂   (urea, Wöhler 1828)",
+ "Thermodynamics and energy conservation":"ΔU = Q − W   |   ΔS ≥ 0 (isolated system)",
+ "Photoelectric effect":"E_k,max = h f − φ",
+ "Atomic structure":"Hydrogen levels: Eₙ = −13.6 eV / n²",
+ "Radioactivity":"N(t) = N₀ e^(−λt)   |   t½ = ln 2 / λ",
+ "X-ray crystallography":"Bragg: n λ = 2 d sin θ",
+ "Nuclear magnetic resonance (NMR)":"Larmor: ω₀ = γ B₀",
+ "Laser":"Stimulated emission: h ν = E₂ − E₁",
+ "Optical fibre":"Total internal reflection: sin θ_c = n_cladding / n_core",
+ "Lenses (spectacles)":"Thin lens: 1/f = 1/u + 1/v",
+ "Atomic clocks":"ΔE = h ν   (caesium-133: ν = 9 192 631 770 Hz)",
+ "Visible LED":"Emitted photon: h ν ≈ E_gap   (λ ≈ 1240 nm·eV / E_gap)",
+ "Mendelian genetics":"Aa × Aa → 1 AA : 2 Aa : 1 aa",
+ "Polymerase chain reaction (PCR)":"Ideal copies after n cycles: N = N₀ · 2ⁿ"
+})){const e=E.find(x=>x.title===t);if(!e)console.warn("no event",t);else if(Array.isArray(eq))[e.eq,e.eqSteps]=eq;else e.eq=eq}
 const VIEWS=[
   ["All","log",Ga(13.8),0,null,true],["Cosmos","lin",Ga(14.5),Ga(-10)],["Life","lin",Ga(4.5),Ma(-150),"life"],  ["Animals","lin",Ma(720),Ma(-25),"ani"],["Humans","lin",Ma(7.6),ka(-300),"hom"],["Dispersal","lin",ka(100),0,"pop"],["Civilisation","lin",BCE(10000),CE(2040),"pop"],  ["Modern","lin",CE(1700),20,"foe"]];
 
@@ -3001,7 +3061,7 @@ const visE=()=>{const ids=new Set(visB().map(b=>b.id));return E.filter(e=>ids.ha
 
 function setWindow(sc,a,b,noRightPadding=false){
   scale=sc;const p=S[sc].f(a),q=S[sc].f(b),pad=(q-p)*.025;u0=p-pad;u1=q+(noRightPadding?0:pad);
-  document.querySelectorAll("[data-scale]").forEach(x=>x.classList.toggle("active",x.dataset.scale===sc));
+  $("scalesel").value=sc;
   const lg=$("eraleg");if(lg)lg.style.display=(legendOn&&sc==="era")?"flex":"none";
 }
 function size(c,w,h){const r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;c.style.height=h+"px";c.getContext("2d").setTransform(r,0,0,r,0,0)}
@@ -3198,17 +3258,21 @@ function layout(){
     }
     y+=8;
   }
-  H=y+10;size(tree,W,H);size(axis,W,52);draw();
+  H=y+10;size(tree,W,H);draw();
 }
 function seg(c,x1,y1,x2,y2,color,w,dash){c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
 function cross(x,y){seg(ctx,x-4,y-4,x+4,y+4,"#f87171",2.2);seg(ctx,x-4,y+4,x+4,y-4,"#f87171",2.2)}
 
 function drawAxis(){
-  ax.clearRect(0,0,W,52);
+  // The era row exists only on the Eras scale; Linear and Log show the time ticks alone.
+  const off=scale==="era"?0:23,key=[W,off,window.devicePixelRatio].join();
+  if(axis.dataset.k!==key){size(axis,W,52-off);axis.dataset.k=key}
+  if(scale==="era")$("eratip").hidden=true;
+  ax.save();ax.clearRect(0,0,W,52);ax.translate(0,-off);
   ax.font="bold 10px system-ui";ax.textAlign="center";
 
   // Era names remain as neutral labels; they no longer carry a duration colour scale.
-  ERAS.forEach(([a,b,full,short])=>{
+  if(scale==="era")ERAS.forEach(([a,b,full,short])=>{
     const x1=Math.max(left(),X(a)),x2=Math.min(W,X(b));if(x2-x1<2)return;
     ax.font="bold 10px system-ui";
     const n=[full,short].find(n=>ax.measureText(n).width<x2-x1-6);
@@ -3269,8 +3333,20 @@ function drawAxis(){
         if(interval)ink=axisShareInk(axisLogPosition(interval.share,minAxisShare,maxAxisShare));
       }
       ax.fillStyle=ink;ax.fillText(n,cx,36);last=cx+half}}
-  ax.fillStyle="#64748b";ax.textAlign="left";ax.fillText(scale==="era"?(W<600?"Not to scale":"Eras (not to scale)"):scale==="log"?"Log from now":"Linear",8,36);ax.fillText("Era",8,13);
+  if(scale==="era"){ax.fillStyle="#64748b";ax.textAlign="left";ax.fillText("Era (not to scale)",8,13)}
+  ax.restore();
 }
+function eraTip(e){
+  const tip=$("eratip"),x=e.clientX-axis.getBoundingClientRect().left;
+  if(scale==="era"||x<left()||x>W-right){tip.hidden=true;return}
+  const t=S[scale].inv(u0+(x-left())/(W-left()-right)*(u1-u0));
+  const era=ERAS.find(([a,b])=>t>=a&&t<=b);
+  tip.textContent=era?era[2]:t<ERAS[0][0]?"Before the Hadean (no geological era)":"";
+  tip.hidden=!tip.textContent;
+  const half=tip.offsetWidth/2;tip.style.left=Math.max(half+2,Math.min(W-half-2,x))+"px";
+}
+for(const n of ["pointermove","pointerdown"])$("axis").addEventListener(n,eraTip);
+$("axis").addEventListener("pointerleave",()=>{$("eratip").hidden=true});
 function fmt(t,step){
   const a=Math.abs(t);if(a<.5)return"Now";
   const [d,s]=a>=1e12?[1e12,"Ta"]:a>=1e9?[1e9,"Ga"]:a>=1e6?[1e6,"Ma"]:a>=1e3?[1e3,"ka"]:[1,"yr"];
@@ -4090,8 +4166,15 @@ function show(item){
   const formulaEl=$("formula");
   formulaEl.textContent="";
   formulaEl.innerHTML="";
-  if(item.eqHtml){formulaEl.innerHTML=item.eqHtml;formulaEl.style.display="block"}
-  else if(item.eq){formulaEl.textContent=item.eq;formulaEl.style.display="block"}
+  if(item.eqHtml){formulaEl.style.whiteSpace="";formulaEl.innerHTML=item.eqHtml;formulaEl.style.display="block"}
+  else if(item.eqSteps){
+    const btn=document.createElement("button"),all=document.createElement("div");
+    btn.type="button";btn.className="eq-toggle";btn.title="Show or hide the steps";btn.setAttribute("aria-expanded","false");btn.textContent=item.eq;
+    all.className="eq-steps";all.textContent=item.eqSteps;all.hidden=true;
+    btn.onclick=()=>{all.hidden=!all.hidden;btn.setAttribute("aria-expanded",String(!all.hidden))};
+    formulaEl.append(btn,all);formulaEl.style.display="block";formulaEl.style.whiteSpace="";
+  }
+  else if(item.eq){formulaEl.textContent=item.eq;formulaEl.style.display="block";formulaEl.style.whiteSpace="pre-line"}
   else{formulaEl.style.display="none"}
 
   if(item.sections){
@@ -4177,9 +4260,9 @@ function zoom(f,px){
   const full=S[scale].f(1e14)-S[scale].f(Ga(13.8));
   const min=scale==="lin"?20:scale==="era"?.05:.2;
   const s=Math.max(min,Math.min((u1-u0)/f,scale==="lin"?5e10:full*1.2));
-  u0=c-r*s;u1=u0+s;draw();
+  u0=c-r*s;u1=u0+s;$("viewsel").value="";draw();
 }
-function pan(dx){const d=dx/Math.max(1,W-left()-right)*(u1-u0);u0-=d;u1-=d;
+function pan(dx){if(Math.abs(dx)>1)$("viewsel").value="";const d=dx/Math.max(1,W-left()-right)*(u1-u0);u0-=d;u1-=d;
   const lo=S[scale].f(Ga(15)),hi=S[scale].f(1e14),m=(u0+u1)/2,k=Math.max(lo,Math.min(hi,m))-m;u0+=k;u1+=k;draw()}
 
 const ptr=new Map();let moved=0;
@@ -4225,30 +4308,34 @@ tree.addEventListener("click",e=>{
   }
   if(best)show(best);
 });
-for(const [name,sc,a,b,focus,noRightPadding] of VIEWS){
-  const btn=document.createElement("button");btn.textContent=name;btn.dataset.view=name;
-  btn.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===btn));
-    if(focus==="pop"){popOpen=true;showMinor=true;$("minor").classList.add("active");$("minor").setAttribute("aria-pressed","true");layout()}
-    setWindow(sc,a,b,noRightPadding);draw();scroller.scrollTop=focus==="pop"?Math.max(0,(POPR?POPR.y0:0)-6):focus==="life"?(rowY.luca||0)-60:focus?(rowY[focus]||0)-60:0};
-  $("views").appendChild(btn);
-}
-{const lb=document.createElement("button");lb.textContent="Legend";lb.id="legbtn";lb.setAttribute("aria-pressed","false");
+let curView="All";
+for(const [name] of VIEWS)$("viewsel").add(new Option(name,name));
+$("viewsel").onchange=()=>{
+  const [name,sc,a,b,focus,noRightPadding]=VIEWS.find(v=>v[0]===$("viewsel").value);
+  curView=name;$("viewsel").blur();$("eratip").hidden=true;
+  if(focus==="pop"){popOpen=true;showMinor=true;$("minor").classList.add("active");$("minor").setAttribute("aria-pressed","true");layout()}
+  setWindow(sc,a,b,noRightPadding);draw();scroller.scrollTop=focus==="pop"?Math.max(0,(POPR?POPR.y0:0)-6):focus==="life"?(rowY.luca||0)-60:focus?(rowY[focus]||0)-60:0};
+{const lb=$("legbtn");
   lb.onclick=()=>{legendOn=!legendOn;document.querySelector("header").classList.toggle("leg",legendOn);lb.classList.toggle("active",legendOn);lb.setAttribute("aria-pressed",String(legendOn));
-    const lg=$("eraleg");if(lg)lg.style.display=(legendOn&&scale==="era")?"flex":"none";layout()};
-  $("views").appendChild(lb)}
-document.querySelectorAll("[data-scale]").forEach(btn=>btn.onclick=()=>{
+    const lg=$("eraleg");if(lg)lg.style.display=(legendOn&&scale==="era")?"flex":"none";layout()}}
+$("scalesel").onchange=()=>{
+  const sc=$("scalesel").value;$("scalesel").blur();
   let a=S[scale].inv(u0),b=S[scale].inv(u1);
   a=Math.max(a,Ga(13.8));b=Math.min(b,1e14);
-  if(btn.dataset.scale==="lin")b=Math.min(b,1e10);
-  const allViewActive=$("views").querySelector("[data-view=All]")?.classList.contains("active");
-  setWindow(btn.dataset.scale,a,b,!!allViewActive);draw();
+  if(sc==="lin")b=Math.min(b,1e10);
+  setWindow(sc,a,b,curView==="All");draw();
+};
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.("select,input,textarea"))return;
+  if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();step(1)}
 });
 $("minor").onclick=()=>{showMinor=!showMinor;if(!showMinor)expanded.clear();$("minor").setAttribute("aria-pressed",String(showMinor));$("minor").classList.toggle("active",showMinor);sel=null;layout()};
 $("zin").onclick=()=>zoom(1.4);$("zout").onclick=()=>zoom(1/1.4);
 $("fold").onclick=()=>{const c=$("panel").classList.toggle("collapsed");$("fold").textContent=c?"Show ▴":"Hide ▾";$("fold").setAttribute("aria-expanded",String(!c))};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 new ResizeObserver(()=>{if(scroller.clientWidth!==W)layout()}).observe(scroller);
-setWindow("log",Ga(13.8),0,true);document.querySelector("[data-view=All]").classList.add("active");layout();
+setWindow("log",Ga(13.8),0,true);$("viewsel").value="All";layout();
 loadCredits();
 </script>
 </body>
