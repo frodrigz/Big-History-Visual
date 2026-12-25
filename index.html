@@ -134,6 +134,12 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
   </div>
 </div>
 <script>
+/* =====================================================================
+   1. DATA & DOMAIN MODEL
+   Timeline content, sketches, lineage/event relationships, scales, and
+   domain-level calculations. Keep content changes in this section.
+   ===================================================================== */
+
 const NOW=2026;
 const Ga=y=>-y*1e9, Ma=y=>-y*1e6, ka=y=>-y*1e3;
 const CE=y=>y-NOW, BCE=y=>1-y-NOW;
@@ -3125,6 +3131,14 @@ for(const [t,eq] of Object.entries({
   const seen=new Set();
   for(let i=0;i<LINKS.length;i++){const [a,b]=LINKS[i],k=a+">"+b;if(a===b||seen.has(k))LINKS.splice(i--,1);else seen.add(k)}
 })();
+
+
+</script>
+<script>/* =====================================================================
+   2. RENDERING & VIEW STATE
+   Canvas/SVG drawing, layout, labels, hit regions, and information-panel
+   presentation. Rendering reads the model and current view state.
+   ===================================================================== */
 const VIEWS=[
   ["All","log",Ga(13.8),0,null,true],["Cosmos","lin",Ga(14.5),Ga(-10)],["Life","lin",Ga(4.5),Ma(-150),"life"],  ["Animals","lin",Ma(720),Ma(-25),"ani"],["Humans","lin",Ma(7.6),ka(-300),"hom"],["Dispersal","lin",ka(100),0,"pop"],["Civilisation","lin",BCE(10000),CE(2040),"pop"],  ["Modern","lin",CE(1700),20,"foe"]];
 
@@ -4341,6 +4355,14 @@ function show(item){
   $("panel").scrollTop=0;
 }
 function fmtLong(t){if(-t<20000){const y=Math.round(NOW+t);return y>0?String(y):(1-y)+" BCE"}const a=-t;return a>=1e9?+(a/1e9).toFixed(2)+" Ga":a>=1e6?+(a/1e6).toFixed(1)+" Ma":Math.round(a/1e3)+" ka"}
+
+
+</script>
+<script>/* =====================================================================
+   3. INTERACTIONS & CONTROLLERS
+   Selection/navigation, zoom and pan, pointer/keyboard input, control
+   listeners, observers, and application startup.
+   ===================================================================== */
 function focusEvent(e){
   if(!e)return;
   const lb=B.find(b=>b.id===e.b);if(lb&&lb.grp&&!expanded.has(lb.grp)){expanded.add(lb.grp);layout()}
