@@ -97,6 +97,54 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
   #panel-media .media-text{flex:1;min-width:0}
 }
 @media(max-width:600px){button{padding:4px 7px;font-size:.72rem}}
+
+#panel.rich{max-height:52dvh}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px;margin-top:8px}
+.info-card{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;font-size:.78rem;color:#cbd5e1;line-height:1.42;min-width:0}
+.info-card.wide{grid-column:1/-1}
+.info-card h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;color:#a78bfa}
+.info-card ul{padding-left:16px;margin-top:5px}.info-card li{margin:2px 0}
+.info-card svg{display:block;width:100%;max-width:440px;height:auto;margin:2px auto}
+.info-card svg text{font-family:system-ui,sans-serif;fill:#e2e8f0}
+.info-card svg text.mu{fill:#94a3b8}
+.fig-cap{font-size:.68rem;color:#94a3b8;margin-top:3px}
+.bar-lbl{font-size:.7rem;color:#94a3b8;margin:5px 0 2px}
+.stack{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden}
+.stack span{min-width:3px}
+.swatches{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:.72rem}
+.swatches i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.ep{display:grid;grid-template-columns:92px 128px 124px minmax(0,1fr);column-gap:10px;border-top:1px solid #1e293b}
+.ep>div{padding:5px 0 9px;min-width:0}
+.ep-time{text-align:right;color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:.72rem}
+.ep small{display:block;color:#94a3b8}
+.ep>.ep-f{position:relative;padding:0}
+.info-card .ep-f svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;fill:none;stroke-width:3}
+.ep-f path{vector-effect:non-scaling-stroke}
+.ep-f em{position:absolute;top:52%;font-size:.64rem;line-height:1.1;color:#cbd5e1;font-style:normal;background:#0b1120;padding:0 2px}
+.ep>.ep-s{text-align:center;position:relative}
+.ep.built>.ep-s::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dotted #475569}
+.ep.first>.ep-s::before{top:30px}.ep.last>.ep-s::before{bottom:auto;height:20px}
+.info-card .ep-s svg{position:relative;width:96px;margin:0 auto;background:#0b1120}
+.ep-s b,.ep-s span{position:relative;display:table;margin:0 auto;background:#0b1120;line-height:1.2;font-size:.7rem;color:#f1f5f9}
+.ep-s span{font-size:.64rem;color:#94a3b8;font-weight:400}
+.ep-t b{color:#f1f5f9}
+.ep-head{position:sticky;top:-9px;z-index:2;background:#0b1120;border-top:0;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#cbd5e1}
+.ep-head>div{align-self:end}
+.ep-head>div:first-child{text-align:right}
+.ep-head>.ep-f{height:92px;align-self:stretch}
+.ep-head .ep-f span{position:absolute;bottom:4px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);text-transform:none;letter-spacing:0;white-space:nowrap}
+.hb>div{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:.72rem;line-height:1.7}
+.hb i{display:block;height:9px}.hb b{display:block;height:100%;background:#3987e5;border-radius:0 4px 4px 0}
+.hb span:last-child{color:#94a3b8;font-variant-numeric:tabular-nums}
+#sm-open{display:inline-flex;align-items:center;gap:6px;border-color:#6d5bd0;color:#ddd6fe;padding:3px 9px}
+#sm-open svg{width:20px;height:20px;flex:none}
+#sm-open[hidden]{display:none}
+#sm-dialog{width:min(980px,100vw);height:min(94dvh,100%);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:1px solid #334155;border-radius:10px;background:#10131a;color:#e2e8f0;overflow:hidden}
+#sm-dialog[open]{display:flex;flex-direction:column}
+#sm-dialog::backdrop{background:rgba(3,6,12,.75)}
+.sm-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #323846;font-size:.8rem;font-weight:700}
+#sm-frame{flex:1;width:100%;border:0;min-height:0}
+@media(max-width:640px){#sm-dialog{width:100vw;height:100dvh;border:0;border-radius:0}.ep{grid-template-columns:62px 64px minmax(0,1fr);column-gap:6px}.ep>.ep-time,.ep>.ep-f{grid-row:1/span 2}.ep>.ep-s,.ep>.ep-t{grid-column:3}.ep>.ep-s{padding:5px 0 0}.ep>.ep-s:empty{padding:0}.ep.built>.ep-s::before{display:none}.ep-head>.ep-s{display:none}.ep-head>div{grid-row:1!important}.ep-head>div:first-child{grid-column:1}.ep-head>.ep-f{grid-column:2}.ep-head>.ep-t{grid-column:3}.ep-f em{font-size:.56rem}}
 </style>
 </head>
 <body>
@@ -126,13 +174,330 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
   <div id="panel-body">
     <div id="panel-media" aria-label="Diagram"></div>
     <div id="panel-content">
-      <div class="title-line"><div id="title"><a id="wiki" target="_blank" rel="noopener noreferrer">Tap a dot or a line</a></div></div>
+      <div class="title-line"><div id="title"><a id="wiki" target="_blank" rel="noopener noreferrer">Tap a dot or a line</a></div><button type="button" id="sm-open" hidden aria-haspopup="dialog" title="Open the Standard Model of particle physics in 3D"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="12" rx="10.5" ry="4.2"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span>Standard Model 3D</span></button></div>
       <div id="desc">Each horizontal line is a lineage. It forks from its parent, and stops with a red ✕ when it dies out. The default “Eras” scale gives each era equal width, so spacing is not proportional to time; switch to Linear to see true proportions. In the Eras scale, each era is shaded by how many years it spans. Ages are approximate, and deep-time ages and branch points are the least certain.</div>
       <div id="formula" class="formula-box" style="display:none"></div>
       <div id="panel-extras"></div>
     </div>
   </div>
 </div>
+<dialog id="sm-dialog" aria-label="Standard Model in 3D">
+  <div class="sm-bar"><span>Standard Model in 3D</span><button type="button" id="sm-close" aria-label="Close">Close ✕</button></div>
+  <iframe id="sm-frame" title="Interactive 3D plot of the Standard Model particles"></iframe>
+</dialog>
+<script type="text/plain" id="sm-src"><!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Standard Model in 3D</title>
+<meta name="claude:search" content="An interactive 3D plot of the Standard Model particles on axes of electric charge, spin and mass. Marker shape shows colour-charge degeneracy. Drag to rotate, tap a particle for its properties, or read the table.">
+<style>
+:root{--bg:#fcfcfb;--fg:#14151a;--mut:#5d616b;--line:#d5d7dd;--panel:#f1f2f4;--q:#2a78d6;--l:#008300;--g:#e87ba4;--h:#eda100}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--fg:#eef0f5;--mut:#9aa1b0;--line:#323846;--panel:#1a1f2a;--q:#3987e5;--l:#008300;--g:#d55181;--h:#c98500;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131a;--fg:#eef0f5;--mut:#9aa1b0;--line:#323846;--panel:#1a1f2a;--q:#3987e5;--l:#008300;--g:#d55181;--h:#c98500;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.25rem;margin:0 0 4px}p{margin:0 0 10px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0}
+button{font:inherit;font-size:.82rem;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--fg);font-weight:600}
+canvas{display:block;width:100%;height:min(78vh,640px);min-height:420px;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:8px}
+.key{display:inline-flex;align-items:center;gap:5px;font-size:.82rem}
+.key svg{width:14px;height:14px}.break{flex-basis:100%;height:0}
+canvas.big{width:72px;height:72px;min-height:0;border:0;flex:none;cursor:default}canvas.mk{width:34px;height:34px;min-height:0;border:0;cursor:default}
+#info .head{display:flex;align-items:center;gap:10px}.ints div{display:flex;align-items:baseline;gap:8px}.ints i{flex:none;width:22px;align-self:center}
+#diagram svg{display:block;width:100%;max-width:380px;height:auto}#diagram p{margin:4px 0 8px;color:var(--fg)}
+.ints button{padding:0 6px;font-size:.8rem;line-height:1.5}.ints div{flex-wrap:wrap}
+#info{min-height:3em;background:var(--panel);border-radius:8px;padding:8px 12px;margin:8px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+summary{cursor:pointer;margin:8px 0}
+</style>
+<main>
+<h1>The Standard Model in three dimensions</h1>
+<p>Drag to rotate, scroll or pinch to zoom. Tap a particle to see what it interacts with, then tap a line to see the process.</p>
+<div class="row" id="modes" role="group" aria-label="Axes"></div>
+<div class="row" id="views" role="group" aria-label="View"></div>
+<div class="row" id="forces" role="group" aria-label="Show one force"><span>Show a force:</span></div>
+<div class="row"><label><input type="checkbox" id="anti"> Show antiparticles of quarks and leptons</label></div>
+<canvas id="c" role="img" aria-label="3D scatter plot of Standard Model particles; the same data is in the table below"></canvas>
+<div class="row" id="legend"></div>
+<div id="info" aria-live="polite">Tap a particle to see its properties and interactions. Tap empty space to clear.</div>
+<p>Each small dot on a marker is one colour state. “Colour” is only a name for a three-valued charge, unrelated to visible colour. A split dot is a gluon carrying a colour and an anticolour; the two multi-part dots stand for the two neutral-looking mixtures.</p>
+<p>Lines join particles that meet at a basic vertex of the Standard Model. Solid lines are direct couplings; dashed lines show which particle can turn into which through the W. A thicker dashed line between quarks means a more likely change, and a thicker Higgs line means a heavier particle. The W couples only to the left-handed part of matter particles. Neutrinos are shown without a Higgs coupling, as in the minimal model, and each pairs with its own charged lepton (neutrino mixing is left out).</p>
+<p id="weaknote" hidden>Isospin T₃ and hypercharge Y give electric charge as Q = T₃ + Y/2, shown as diagonal lines in the flat view. Matter appears twice, as left-handed (L) and right-handed (R) states with the same mass. Only left-handed particles and right-handed antiparticles couple to the W, and a Higgs interaction switches L with R. The minimal model has no right-handed neutrino. The photon and Z are two mixtures of the same underlying fields, so both sit at the centre. The Higgs boson is an equal mix of two isospin states, so it is drawn twice.</p>
+<p>Mass is on a logarithmic scale. Photon and gluon are exactly massless, so they sit on the floor below the axis break. Neutrinos are drawn at the laboratory upper limit (below 0.45 eV); their real masses are smaller and not yet known. Points that would coincide are nudged apart along the charge axis.</p>
+<details><summary>Table of values and degrees of freedom</summary><div class="tw"><table id="t"></table></div>
+<p>States g = spin states × colours × particle and antiparticle. Neutrinos count one spin state, as in the minimal Standard Model. The total is 118 (90 matter, 28 bosons).</p></details>
+</main>
+<script>
+// name, symbol, family, charge in thirds, spin, mass eV, mass label, colour states, total states g, nudge
+const D=[
+["Up","u","q",2,.5,2.16e6,"2.16 MeV",3,12],["Charm","c","q",2,.5,1.273e9,"1.27 GeV",3,12],["Top","t","q",2,.5,1.726e11,"173 GeV",3,12],
+["Down","d","q",-1,.5,4.7e6,"4.7 MeV",3,12],["Strange","s","q",-1,.5,9.35e7,"93.5 MeV",3,12],["Bottom","b","q",-1,.5,4.18e9,"4.18 GeV",3,12],
+["Electron","e","l",-3,.5,5.11e5,"0.511 MeV",1,4],["Muon","μ","l",-3,.5,1.0566e8,"106 MeV",1,4],["Tau","τ","l",-3,.5,1.777e9,"1.78 GeV",1,4],
+["Electron neutrino","νe","l",0,.5,.45,"below 0.45 eV",1,2,-.11],["Muon neutrino","νμ","l",0,.5,.45,"below 0.45 eV",1,2,0],["Tau neutrino","ντ","l",0,.5,.45,"below 0.45 eV",1,2,.11],
+["Photon","γ","g",0,1,0,"0",1,2,-.09],["Gluon","g","g",0,1,0,"0",8,16,.09],["Z boson","Z","g",0,1,9.119e10,"91.2 GeV",1,3],
+["W⁺ boson","W⁺","g",3,1,8.037e10,"80.4 GeV",1,3],["W⁻ boson","W⁻","g",-3,1,8.037e10,"80.4 GeV",1,3],
+["Higgs boson","H","h",0,0,1.252e11,"125 GeV",1,1]
+].map(([name,sym,f,q3,s,m,ml,col,g,dx=0])=>({name,sym,f,q3,s,m,ml,col,g,dx}));
+const FAM={q:"Quarks",l:"Leptons",g:"Force carriers",h:"Higgs"};
+const frac=n=>n===0?"0":(n>0?"+":"−")+(Math.abs(n)%3?Math.abs(n)+"/3":Math.abs(n)/3);
+const $=id=>document.getElementById(id),cv=$("c"),x=cv.getContext("2d");
+let yaw=-.6,pitch=.34,zoom=1,sel=null,pts=[],W=0,H=0;
+// world: X charge, Y spin (depth), Z mass (up), each about -1..1
+const LO=-1,HI=11.5,wz=m=>m?-.72+(Math.log10(m)-LO)/(HI-LO)*1.72:-1;
+const num=v=>{if(!v)return"0";const a=Math.abs(v),t=Math.round(a*6);return(v>0?"+":"−")+(t%6===0?t/6:t%3===0?t/3+"/2":t/2+"/3")};
+const MODES={
+ charge:{name:"Charge and spin",x:"Electric charge (e)",y:"Spin",xs:[-3,-2,-1,0,1,2,3].map(n=>[n/3,num(n/3)]),ys:[[-.75,"0"],[0,"½"],[.75,"1"]],yn:["Spin","spin"],xn:"Charge"},
+ weak:{name:"Isospin and hypercharge",x:"Weak isospin T₃",y:"Hypercharge Y",xs:[-1,-.5,0,.5,1].map(v=>[v,num(v)]),ys:[-6,-4,-3,-2,-1,0,1,2,3,4,6].map(n=>[n/3*.45,num(n/3)]),yn:["Hypercharge","hypercharge"],xn:"Isospin"}};
+let mode="charge",filter=null,picked=null,segs=[];
+const isMatter=d=>d.f==="q"||d.f==="l";
+// every point that is plotted: particle, antiparticle flag, handedness (isospin mode only) and coordinates
+function states(){
+  const out=[],anti=$("anti").checked;
+  for(const d of D){
+    if(mode==="charge"){const add=(a)=>out.push({d,anti:a,hand:null,q:(a?-d.q3:d.q3)/3,X:(a?-d.q3:d.q3)/3+d.dx,Y:(d.s-.5)*1.5});
+      add(false);if(anti&&(d.f==="q"||d.f==="l"&&d.q3))add(true);continue}
+    const add=(a,hand,t3,y,dx=d.dx*.7)=>out.push({d,anti:a,hand,t3,y,q:t3+y/2,X:t3+dx,Y:y*.45});
+    if(isMatter(d)){const up=d.q3===2||d.q3===0,yl=d.f==="q"?1/3:-1,L=[up?.5:-.5,yl],R=d.name.includes("neutrino")?null:[0,d.f==="q"?(up?4/3:-2/3):-2];
+      for(const a of anti?[false,true]:[false]){const k=a?-1:1;add(a,a?"R":"L",k*L[0],k*L[1]);if(R)add(a,a?"L":"R",k*R[0],k*R[1])}}
+    else if(d.f==="h"){add(false,null,-.5,1,0);add(false,null,.5,-1,.19)}
+    else add(false,null,d.q3/3,0)}
+  return out}
+const same=(a,b)=>a&&b&&a.d===b.d&&a.anti===b.anti&&a.hand===b.hand&&a.t3===b.t3;
+function label(p){const d=p.d;let t=d.sym;if(p.anti)t=d.f==="q"?"anti-"+t:d.q3?t+"⁺":"anti-"+t;return p.hand?t+" "+p.hand:t}
+// orthographic projection, fitted so the whole box (plus room for labels) is always in view
+function rot([X,Y,Z]){const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),a=X*c-Y*s,b=X*s+Y*c;return[a,Z*cp+b*sp,b*cp-Z*sp]}
+let fit={S:1,cx:0,cy:0};
+function refit(){const p=[];for(const X of[-1.12,1.12])for(const Y of[-.9,.9])for(const Z of[-1,pitch<1.3?1.08:-1])p.push(rot([X,Y,Z]));
+  const a=p.map(q=>q[0]),b=p.map(q=>q[1]),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...b),y1=Math.max(...b);
+  fit={S:Math.min((W-(W<520?86:130))/(x1-x0),(H-110)/(y1-y0))*zoom,cx:(x0+x1)/2,cy:(y0+y1)/2}}
+function proj(v){const[a,b,z]=rot(v);return[W/2+(W<520?10:18)+(a-fit.cx)*fit.S,H/2-(b-fit.cy)*fit.S,z]}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// colour charge: each small dot is one colour state
+const RGB=["#e5484d","#2fb45a","#3b82f6"],CMY=["#19c3d6","#e046c4","#f2c318"]; // red green blue; anti-red, anti-green, anti-blue
+const OCTET=[[RGB[0],CMY[1]],[RGB[0],CMY[2]],[RGB[1],CMY[0]],[RGB[1],CMY[2]],[RGB[2],CMY[0]],[RGB[2],CMY[1]],[RGB[0],CMY[0],RGB[1],CMY[1]],[RGB[0],CMY[0],RGB[1],CMY[1],RGB[2],CMY[2]]];
+const extent=(d,r)=>d.col===8?r*1.95:d.col===3?r*1.75:d.f==="h"?r*1.5:r;
+function marker(c,d,anti,px,py,r,fam,bg,fg,on){
+  const dot=(dx,dy,rad,cols)=>{const n=cols.length;cols.forEach((col,i)=>{c.beginPath();if(n>1)c.moveTo(dx,dy);c.arc(dx,dy,rad,Math.PI/2+i*2*Math.PI/n,Math.PI/2+(i+1)*2*Math.PI/n);c.fillStyle=col;c.fill()});
+    c.beginPath();c.arc(dx,dy,rad,0,7);c.strokeStyle=bg;c.lineWidth=1;c.stroke()};
+  const poly=(n,R,start)=>{c.beginPath();for(let i=0;i<n;i++){const a=start+i*2*Math.PI/n;c[i?"lineTo":"moveTo"](px+R*Math.cos(a),py+R*Math.sin(a))}c.closePath()};
+  c.save();
+  if(on){c.beginPath();c.arc(px,py,extent(d,r)+4,0,7);c.strokeStyle=fg;c.lineWidth=1.5;c.stroke()}
+  if(d.col===1){
+    if(d.f==="h"){ // shaded sphere: spin 0, the same from every direction
+      const R=r*1.5,g=c.createRadialGradient(px-R*.35,py-R*.4,R*.1,px,py,R);g.addColorStop(0,"#fff6d5");g.addColorStop(.4,fam);g.addColorStop(1,"#3d2a00");
+      c.beginPath();c.arc(px,py,R,0,7);c.fillStyle=g;c.fill();c.beginPath();c.ellipse(px,py,R,R*.34,0,0,Math.PI);c.strokeStyle="#fff6d599";c.lineWidth=1;c.stroke()}
+    else{c.beginPath();c.arc(px,py,r,0,7);c.fillStyle=anti?bg:fam;c.fill();c.lineWidth=anti?2:1.5;c.strokeStyle=anti?fam:bg;c.stroke()}}
+  else{const n=d.col,R=r*(n===3?1.3:1.5),start=n===3?(anti?Math.PI/2:-Math.PI/2):-Math.PI/2;
+    poly(n,R,start);c.fillStyle=fam+"40";c.fill();c.strokeStyle=fam;c.lineWidth=1.8;c.stroke();
+    for(let i=0;i<n;i++){const a=start+i*2*Math.PI/n;dot(px+R*Math.cos(a),py+R*Math.sin(a),r*(n===3?.47:.43),n===3?[(anti?CMY:RGB)[i]]:OCTET[i])}}
+  c.restore();
+}
+function line(a,b,color,w=1,dash=[]){const p=proj(a),q=proj(b);x.strokeStyle=color;x.lineWidth=w;x.setLineDash(dash);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();x.setLineDash([])}
+let boxes=[];
+const free=b=>b.x>=2&&b.y>=2&&b.x+b.w<=W-2&&b.y+b.h<=H-2&&!boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
+function text(s,px,py,color,font,align="center",reserve=true){x.font=font;x.textAlign=align;x.textBaseline="middle";x.fillStyle=color;x.fillText(s,px,py);
+  if(reserve){const w=x.measureText(s).width;boxes.push({x:align==="center"?px-w/2:align==="right"?px-w:px,y:py-7,w,h:14})}}
+function draw(){
+  const fg=css("--fg"),mut=css("--mut"),ln=css("--line"),bg=css("--bg");
+  x.clearRect(0,0,W,H);boxes=[];refit();
+  const M=MODES[mode],xs=M.xs.map(t=>t[0]),ys=M.ys.map(t=>t[0]),ex=1.12,ey=.9,F=-1;
+  for(const q of xs)line([q,-ey,F],[q,ey,F],ln);
+  for(const y of ys)line([-ex,y,F],[ex,y,F],ln);
+  // axis edges chosen on the side facing the viewer
+  const fy=Math.cos(yaw)>=0?-ey:ey,fx=Math.sin(yaw)>0?ex:-ex;
+  const bx=-fx,by=-fy;
+  line([-ex,fy,F],[ex,fy,F],mut);line([fx,-ey,F],[fx,ey,F],mut);
+  const top=pitch<1.3,TICKS=[[0,"0"],[1,"1 eV"],[1e3,"1 keV"],[1e6,"1 MeV"],[1e9,"1 GeV"],[1e11,"100 GeV"]];
+  if(top){
+    // mass levels on the two far walls, and the labelled axis on the leftmost upright edge
+    const far=(v,i)=>rot(i?[0,v,0]:[v,0,0])[2],wxF=far(ex,0)>far(-ex,0)?ex:-ex,wyF=far(ey,1)>far(-ey,1)?ey:-ey;
+    for(const[m]of TICKS){const z=wz(m);if(Math.abs(Math.cos(yaw))>.05)line([-ex,wyF,z],[ex,wyF,z],ln);if(Math.abs(Math.sin(yaw))>.05)line([wxF,-ey,z],[wxF,ey,z],ln)}
+    const [zx,zy]=[[-ex,-ey],[-ex,ey],[ex,-ey],[ex,ey]].map(c=>[c,proj([c[0],c[1],0])]).sort((a,b)=>Math.abs(a[1][0]-b[1][0])>2?a[1][0]-b[1][0]:b[1][2]-a[1][2]<0?1:-1)[0][0];
+    line([zx,zy,F],[zx,zy,1.04],mut);
+    for(const[m,l]of TICKS){const p=proj([zx,zy,wz(m)]);x.strokeStyle=mut;x.lineWidth=1;x.beginPath();x.moveTo(p[0]-4,p[1]);x.lineTo(p[0],p[1]);x.stroke();text(l,p[0]-7,p[1],mut,"11px system-ui","right")}
+    const b=proj([zx,zy,-.86]);text("≈",b[0],b[1],mut,"14px system-ui");
+    const p=proj([zx,zy,1.04]);text("Mass",p[0],p[1]-14,fg,"600 12px system-ui")}
+  const out=(p,d)=>{const q=proj(p),c=proj([0,0,p[2]]);let vx=q[0]-c[0],vy=q[1]-c[1];if(pitch<1.3)vy=Math.abs(vy)+8;if(pitch<.05)vx=0;const n=Math.hypot(vx,vy)||1;return[q[0]+vx/n*d,q[1]+vy/n*d]};
+  const tick=(l,p)=>{x.font="11px system-ui";const w=x.measureText(l).width;if(free({x:p[0]-w/2,y:p[1]-7,w,h:14}))text(l,p[0],p[1],mut,"11px system-ui")};
+  if(mode==="weak"&&!top){ // lines of constant electric charge
+    for(let n=-3;n<=3;n++){const q=n/3,pt=[-1,1].map(e=>e),ends=[];for(const t of[-1,1]){const yv=2*(q-t);ends.push(Math.abs(yv)<=2?[t,yv]:[q-Math.sign(yv),Math.sign(yv)*2])}
+      line([ends[0][0],ends[0][1]*.45,F],[ends[1][0],ends[1][1]*.45,F],mut,.6,[1,4]);const ly=q>.2?1.67:-1.67,p=proj([q-ly/2,ly*.45,F]);tick("Q "+num(q),[p[0]+18,p[1]])}}
+  if(Math.abs(Math.cos(yaw))>.25){for(const[v,l]of M.xs){const p=out([v,fy,F],13);tick(l,p)}
+    const p=out([0,fy,F],32);text(M.x,p[0],p[1],fg,"600 12px system-ui")}
+  if(Math.abs(Math.sin(yaw))>.25||pitch>.2){for(const[v,l]of M.ys){const p=out([fx,v,F],15);tick(l,p)}
+    const p=pitch>1.3&&Math.abs(yaw)<.3?(q=>[q[0]+30,q[1]-26])(proj([fx,ey,F])):out([fx,0,F],34);text(M.y,p[0],p[1],fg,"600 12px system-ui")}
+  pts=states().map(o=>{const w=[o.X,o.Y,wz(o.d.m)];const[px,py,z]=proj(w);return{...o,w,px,py,z}}).sort((a,b)=>b.z-a.z);
+  if(top)for(const p of pts){line(p.w,[p.w[0],p.w[1],F],css("--"+p.d.f)+"77",1,[2,3]);const f=proj([p.w[0],p.w[1],F]);x.fillStyle=css("--"+p.d.f)+"99";x.beginPath();x.arc(f[0],f[1],2,0,7);x.fill()}
+  const r=(W<520?6.5:8.5)*Math.sqrt(Math.max(1,zoom));
+  const me=sel&&pts.find(p=>same(p,sel)),edges=edgesNow(me),lit=new Set();
+  for(const e of edges){lit.add(e.a);lit.add(e.b)}if(me)lit.add(me);const fade=!!(me||filter);
+  drawLinks(edges,r);
+  for(const p of pts){const on=p===me,e=extent(p.d,r);x.globalAlpha=fade&&!lit.has(p)?.22:1;
+    marker(x,p.d,p.anti,p.px,p.py,r,css("--"+p.d.f),bg,fg,on);
+    boxes.push({x:p.px-e,y:p.py-e,w:2*e,h:2*e})}
+  x.globalAlpha=1;
+  const groups=new Map(); // points that land on the same spot share one label
+  for(const p of [...pts].reverse()){const k=Math.round(p.px/3)+","+Math.round(p.py/3);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)}
+  for(const g of groups.values()){const p=g[0],s=[...new Set(g.sort((a,b)=>a.d.m-b.d.m).map(label))].join(" ");x.font="600 12px system-ui";const w=x.measureText(s).width;
+    let done=false;const e=extent(p.d,r);x.globalAlpha=fade&&!g.some(q=>lit.has(q))?.3:1;for(const k of[1,1.9,2.9]){for(const[ox,oy]of[[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,-1],[1,1],[-1,1]]){
+      const cx=p.px+ox*(e+3+w/2)*k,cy=p.py+oy*(e+8)*k,b={x:cx-w/2,y:cy-7,w,h:14};
+      if(free(b)){if(k>1){x.strokeStyle=mut;x.lineWidth=.7;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(cx,cy);x.stroke()}text(s,cx,cy,fg,"600 12px system-ui");done=true;break}}if(done)break}}
+  x.globalAlpha=1;
+}
+// interactions: tree-level vertices of the Standard Model
+const FORCE={s:["Strong (gluon)","#ef4444"],em:["Electromagnetic (photon)","#eab308"],z:["Weak neutral (Z)","#a855f7"],w:["Weak charged (W)","#06b6d4"],h:["Higgs","#f97316"]};
+const CKM={u:{d:.974,s:.225,b:.0037},c:{d:.221,s:.975,b:.041},t:{d:.0086,s:.041,b:.999}};
+const PAIR={e:"νe","μ":"νμ","τ":"ντ"};
+const isF=d=>d.f==="q"||d.f==="l",base=d=>d.sym[0]==="W"?"W":d.sym;
+// returns null, or {force, width, turn} for two points that meet at a vertex
+const weakly=p=>!p.hand||p.hand===(p.anti?"R":"L"); // the W sees left-handed particles and right-handed antiparticles
+function link(a,b){
+  const A=a.d,B=b.d;
+  if(isF(A)&&isF(B)){
+    if(a.anti!==b.anti||A.f!==B.f)return null;
+    if(A===B)return a.hand&&a.hand!==b.hand?{force:"h",width:higgsW(A),turn:true}:null; // mass term: L and R
+    if(!weakly(a)||!weakly(b))return null;
+    if(A.f==="q"){if(A.q3===B.q3)return null;const u=A.q3===2?A:B,dn=A.q3===2?B:A,v=CKM[u.sym][dn.sym];return{force:"w",width:v>.9?3:v>.1?1.8:.8,turn:true}}
+    return PAIR[A.sym]===B.sym||PAIR[B.sym]===A.sym?{force:"w",width:3,turn:true}:null}
+  if(isF(A)||isF(B)){
+    const fp=isF(A)?a:b,F=fp.d,k=base(isF(A)?B:A);
+    if(k==="g")return F.f==="q"?{force:"s",width:2.2}:null;
+    if(k==="γ")return F.q3?{force:"em",width:2.2}:null;
+    if(k==="Z")return{force:"z",width:2};
+    if(k==="W")return weakly(fp)?{force:"w",width:2}:null;
+    return F.name.includes("neutrino")?null:{force:"h",width:higgsW(F)}}
+  const k=[base(A),base(B)].sort().join(" ");
+  if(A===B&&!same(a,b))return null;
+  const T={"g g":"s","W γ":"em","W Z":"z","H W":"h","H Z":"h","H H":"h"};
+  if(T[k])return{force:T[k],width:2.2};
+  return k==="W W"&&A!==B?{force:"w",width:2.2}:null}
+const higgsW=d=>.8+3.2*Math.sqrt(d.m/1.726e11); // Higgs coupling grows with mass
+function edgesNow(me){
+  const out=[];
+  if(me)for(const p of pts){const l=link(me,p);if(l)out.push({a:me,b:p,l})}
+  else if(filter)for(let i=0;i<pts.length;i++)for(let j=i;j<pts.length;j++){const l=link(pts[i],pts[j]);if(l&&filter.includes(l.force))out.push({a:pts[i],b:pts[j],l})}
+  return out}
+function drawLinks(edges,r){
+  segs=[];
+  for(const e of edges){const{a,b,l}=e,pl=[];
+    if(a===b){const R=extent(a.d,r)*.9,cx=a.px-R,cy=a.py-R;for(let i=0;i<=24;i++){const t=i/24*Math.PI*2;pl.push([cx+R*Math.cos(t),cy+R*Math.sin(t)])}}
+    else{const dx=b.px-a.px,dy=b.py-a.py,mx=(a.px+b.px)/2-dy*.08,my=(a.py+b.py)/2+dx*.08;for(let i=0;i<=24;i++){const t=i/24,u=1-t;pl.push([u*u*a.px+2*u*t*mx+t*t*b.px,u*u*a.py+2*u*t*my+t*t*b.py])}}
+    const on=picked&&(same(picked.a,a)&&same(picked.b,b)||same(picked.a,b)&&same(picked.b,a));
+    x.strokeStyle=FORCE[l.force][1];x.lineWidth=l.width+(on?3:0);x.globalAlpha=filter&&!sel&&!on?.75:1;x.setLineDash(l.turn?[6,4]:[]);x.beginPath();pl.forEach((q,i)=>x[i?"lineTo":"moveTo"](q[0],q[1]));x.stroke();segs.push({...e,pl})}
+  x.setLineDash([]);x.globalAlpha=1}
+function summary(){
+  const box=document.createElement("div");box.className="ints";const edges=edgesNow(pts.find(p=>same(p,sel)));
+  if(!edges.length){box.textContent="No interactions among the points shown.";return box}
+  for(const[k,[name,col]]of Object.entries(FORCE))for(const turn of[false,true]){
+    const hit=edges.filter(e=>e.l.force===k&&!!e.l.turn===turn);if(!hit.length)continue;
+    const row=document.createElement("div"),sw=document.createElement("i");sw.style.borderTop=`3px ${turn?"dashed":"solid"} ${col}`;
+    row.append(sw,turn?(k==="h"?"Switches handedness via the Higgs:":"Turns into via a W:"):name+":");
+    for(const e of hit){const bt=document.createElement("button");bt.textContent=label(e.b);bt.title="Show the Feynman diagram";bt.onclick=()=>showProcess(e);row.append(bt)}
+    box.append(row)}
+  return box}
+
+// ---- Feynman diagrams ----
+const Q=p=>p.q, plain=p=>label({...p,hand:null});
+const P=(d,anti=false,hand=null)=>({d,anti,hand,q:(anti?-d.q3:d.q3)/3});
+const get=sym=>D.find(d=>d.sym===sym);
+const W3=q=>P(get(q>0?"W⁺":"W⁻"));
+const style=p=>isMatter(p.d)?"f":p.d.sym==="g"?"curl":p.d.f==="h"?"dash":"wave";
+function leg(x1,y1,x2,y2,p,text,side=-1){
+  const col=css("--"+p.d.f),fg=css("--fg"),dx=x2-x1,dy=y2-y1,n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,t=style(p);
+  let pl=[];const at=(s,o)=>`${(x1+ux*s-uy*o).toFixed(1)} ${(y1+uy*s+ux*o).toFixed(1)}`;
+  if(t==="wave")for(let s=0;s<=n;s+=1)pl.push(at(s,4*Math.sin(s/n*Math.PI*2*Math.round(n/14))));
+  else if(t==="curl"){const k=Math.round(n/11);for(let i=0;i<=k*16;i++){const u=i/(k*16),a=u*k*Math.PI*2;pl.push(at(u*n+5*Math.sin(a),5*(1-Math.cos(a))-5))}}
+  else pl=[at(0,0),at(n,0)];
+  let s=`<polyline points="${pl.join(" ").replace(/(\S+) (\S+)/g,"$1,$2")}" fill="none" stroke="${col}" stroke-width="2"${t==="dash"?' stroke-dasharray="6 4"':""}/>`;
+  if(t==="f"){const d=p.anti?-1:1,m=n/2+5*d;s+=`<path d="M${at(m-9*d,-5)}L${at(m,0)}L${at(m-9*d,5)}" fill="none" stroke="${col}" stroke-width="2"/>`}
+  const mx=(x1+x2)/2-uy*13*side*(ux<0?-1:1),my=(y1+y2)/2+ux*13*side;
+  return s+`<text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12" font-weight="600" fill="${fg}">${text}</text>`}
+const dot=(x1,y1)=>`<circle cx="${x1}" cy="${y1}" r="3.5" fill="${css("--fg")}"/>`;
+const svg=body=>`<svg viewBox="0 0 250 130" role="img" aria-label="Feynman diagram, time runs left to right">${body}<text x="4" y="126" font-size="9" fill="${css("--mut")}">time →</text></svg>`;
+const one=(a,b,c,names)=>svg(leg(12,65,105,65,a,names[0])+leg(105,65,212,22,b,names[1])+leg(105,65,212,108,c,names[2],1)+dot(105,65));
+const two=(a,b,c,names)=>svg(leg(12,22,125,65,a,names[0])+leg(12,108,125,65,b,names[1],1)+leg(125,65,238,65,c,names[2])+dot(125,65));
+function process(e){
+  const{a,b,l}=e,A=a.d,B=b.d;
+  if(isF(A)&&isF(B)){
+    if(l.force==="h"){const H=P(get("H"));return{svg:one(a,b,H,[label(a),label(b),"H"]),title:`${label(a)} → ${label(b)} + H`,
+      text:"The Higgs interaction turns a left-handed state into a right-handed one. The constant background value of the Higgs field does this all the time, and that is what gives the particle its mass."}}
+    // f turns into f' and a W, which then makes a lepton and a neutrino
+    const hi=a.d.m>=b.d.m?a:b,lo=hi===a?b:a,w=W3(Q(hi)-Q(lo)),el=P(get("e"),w.q>0),nu=P(get("νe"),w.q<0);
+    const free=hi.d.m>lo.d.m+5.11e5;
+    let body=leg(10,45,82,45,hi,label(hi))+leg(82,45,232,14,lo,label(lo))+leg(82,45,160,86,w,w.d.sym,1)+leg(160,86,236,62,el,el.q<0?"e⁻":"e⁺")+leg(160,86,236,112,nu,w.q<0?"anti-νe":"νe",1)+dot(82,45)+dot(160,86);
+    const ex=hi.d.sym==="d"&&lo.d.sym==="u"&&!hi.anti?" Inside a neutron this is beta decay: n → p + e⁻ + anti-νe.":hi.d.sym==="μ"?" This is how muons decay.":hi.d.sym==="t"?" The top is heavy enough to emit a real W.":hi.d.sym==="u"||lo.d.sym==="u"&&hi.d.sym==="d"?"":"";
+    return{svg:svg(body),title:`${label(hi)} → ${label(lo)} + ${w.d.sym}, then ${w.d.sym} → ${el.q<0?"e⁻":"e⁺"} + ${w.q<0?"anti-νe":"νe"}`,
+      text:(free?"The starting particle is heavy enough for this to happen on its own.":"This needs energy from outside, because the starting particle is not heavy enough to decay this way.")+ex+" The electron channel is one of several the W can take."}}
+  if(isF(A)||isF(B)){
+    const f=isF(A)?a:b,bos=isF(A)?b:a,k=base(bos.d);
+    if(k==="W"){
+      const cands=D.filter(d=>d.f===f.d.f&&d!==f.d&&(f.d.f==="q"?d.q3!==f.d.q3:PAIR[d.sym]===f.d.sym||PAIR[f.d.sym]===d.sym));
+      // the partner of the same generation
+      const gen={u:"d",d:"u",c:"s",s:"c",t:"b",b:"t"},other=P(cands.find(d=>f.d.f==="l"||gen[f.d.sym]===d.sym),f.anti,f.hand);
+      const emit=Math.abs(f.q-other.q-bos.q)<.01;
+      if(emit)return{svg:one(f,other,bos,[label(f),label(other),bos.d.sym]),title:`${label(f)} → ${label(other)} + ${bos.d.sym}`,text:"The W changes the type of the particle. Charge is conserved at the vertex."};
+      return{svg:two(f,bos,other,[label(f),bos.d.sym,label(other)]),title:`${label(f)} + ${bos.d.sym} → ${label(other)}`,text:"Here the particle absorbs the W and changes type. Charge is conserved at the vertex."}}
+    if(k==="H"){const out={...f,hand:f.hand?(f.hand==="L"?"R":"L"):null};return{svg:one(f,out,bos,[label(f),label(out),"H"]),title:`${label(f)} → ${label(out)} + H`,text:"The coupling is proportional to the particle's mass. Run the other way, this vertex lets a Higgs boson decay into a particle and its antiparticle."}}
+    return{svg:one(f,f,bos,[label(f),label(f),bos.d.sym]),title:`${label(f)} → ${label(f)} + ${bos.d.sym}`,
+      text:{g:"The quark keeps its type but can change colour; the gluon carries the difference.",γ:"Emitting or absorbing photons is how charged particles push and pull each other.",Z:"The Z leaves the particle type unchanged. This is the weak force without a change of charge."}[k]}}
+  const k=[base(A),base(B)].sort().join(" "),g=get,v=(i,o1,o2,n,title,text)=>({svg:one(i,o1,o2,n),title,text}),H=P(g("H")),Wp=P(g("W⁺")),Wm=P(g("W⁻"));
+  if(k==="g g"){const G=P(g("g"));return v(G,G,G,["g","g","g"],"g → g + g","Gluons carry colour themselves, so they interact with each other. This is why the strong force traps quarks.")}
+  if(k==="H H")return v(H,H,H,["H","H","H"],"H → H + H","The Higgs boson couples to itself. This has not yet been measured precisely.");
+  if(k==="H W")return v(H,Wp,Wm,["H","W⁺","W⁻"],"H → W⁺ + W⁻","The Higgs is lighter than two W bosons, so in a decay at least one W is only short-lived and virtual.");
+  if(k==="H Z"){const Z=P(g("Z"));return v(H,Z,Z,["H","Z","Z"],"H → Z + Z","One Z must be virtual, because the Higgs is lighter than two Z bosons.")}
+  const n=k==="W γ"?P(g("γ")):P(g("Z"));
+  if(k==="W γ"||k==="W Z")return v(n,Wp,Wm,[n.d.sym,"W⁺","W⁻"],`${n.d.sym} → W⁺ + W⁻`,"The W carries electric charge and weak isospin, so it couples to the photon and the Z. The photon or Z here is off its usual mass.");
+  return{svg:two(Wp,Wm,P(g("Z")),["W⁺","W⁻","γ or Z"]),title:"W⁺ + W⁻ → γ or Z","text":"The two W bosons meet a photon or Z. There are also vertices where four of these bosons meet."}}
+function showProcess(e){
+  picked=e;const d=process(e),el=$("diagram");draw();
+  el.innerHTML=d.svg;const h=document.createElement("p"),t=document.createElement("p");h.style.fontWeight="600";h.textContent=d.title;t.textContent=d.text+" A single vertex is a building block and often occurs only inside a larger diagram.";el.append(h,t);
+  el.scrollIntoView({block:"nearest",behavior:"smooth"})}
+const diagramBox=()=>{const d=document.createElement("div");d.id="diagram";d.setAttribute("aria-live","polite");return d};
+function info(p){const d=p.d,c=document.createElement("canvas"),t=document.createElement("span"),r=devicePixelRatio||1;c.className="big";c.width=c.height=72*r;const g=c.getContext("2d");g.scale(r,r);marker(g,d,p.anti,36,d.col===3?(p.anti?32:40):36,d.col===1?16:17,css("--"+d.f),css("--panel"),css("--fg"));const head=document.createElement("div"),wrap=document.createElement("div");head.className="head";head.append(c,t);wrap.append(head,diagramBox(),summary());$("info").replaceChildren(wrap);t.textContent=`${p.anti?"Antiparticle of the "+d.name.toLowerCase():d.name}${p.hand?(p.hand==="L"?", left-handed":", right-handed"):""} · charge ${num(p.d.f==="h"?0:p.q)} e${mode==="weak"?" · T₃ "+num(p.t3)+" · Y "+num(p.y):""} · spin ${d.s===.5?"½":d.s} · mass ${d.ml} · ${d.col===1?"no colour charge":d.col===8?"8 colour–anticolour states":p.anti?"3 states: anti-red, anti-green, anti-blue":"3 states: red, green, blue"} · ${d.g} ${d.g===1?"state":"states"} in total for this particle type`}
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);draw()}
+const CAM=[[-.6,.34],[0,0],[-Math.PI/2,0],[0,Math.PI/2]];
+let view=0;
+function buildViews(){const M=MODES[mode],names=["3D",M.xn+" × mass",M.yn[0]+" × mass",M.xn+" × "+M.yn[1]];$("views").replaceChildren(...names.map((n,i)=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",i===view);b.onclick=()=>{view=i;[yaw,pitch]=CAM[i];zoom=1;buildViews();draw()};return b}))}
+function press(){view=-1;for(const b of $("views").children)b.setAttribute("aria-pressed",false)}
+for(const[k,m]of Object.entries(MODES)){const b=document.createElement("button");b.textContent=m.name;b.dataset.k=k;b.setAttribute("aria-pressed",k===mode);
+  b.onclick=()=>{mode=k;for(const c of $("modes").children)c.setAttribute("aria-pressed",c.dataset.k===k);$("weaknote").hidden=k!=="weak";view=k==="weak"?3:0;[yaw,pitch]=CAM[view];zoom=1;buildViews();if(filter){sel=picked=null;draw()}else clearSel()};$("modes").appendChild(b)}
+const FILTERS=[["Strong",["s"],"Gluons couple to quarks and to each other."],["Electromagnetic",["em"],"The photon couples to everything with electric charge."],["Weak",["w","z"],"W (cyan) and Z (purple). Dashed lines are changes of type through the W."],["Higgs",["h"],"The Higgs couples in proportion to mass, so line width shows mass."]];
+for(const[n,keys,about]of FILTERS){const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",false);
+  b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";clearSel();if(on){filter=keys;b.setAttribute("aria-pressed",true);const p=document.createElement("div");p.textContent=`${n} force: ${about} Tap a line to see the process.`;$("info").replaceChildren(p,diagramBox());draw()}};$("forces").appendChild(b)}
+const KEY=[["q",3,false,"Quark: 3 colours"],["q",3,true,"Antiquark: 3 anticolours"],["g",8,false,"Gluon: 8 colour–anticolour states"],["l",1,false,"Colourless"],["l",1,true,"Antilepton"],["h",1,false,"Higgs"]];
+function legend(){
+  $("legend").innerHTML=Object.entries(FAM).map(([k,n])=>`<span class="key"><svg viewBox="0 0 14 14" fill="var(--${k})"><rect x="2" y="2" width="10" height="10" rx="2"/></svg>${n}</span>`).join("")+'<span class="break"></span>';
+  for(const[f,col,anti,name]of KEY){const el=document.createElement("span"),c=document.createElement("canvas"),r=devicePixelRatio||1;el.className="key";c.className="mk";c.width=c.height=34*r;const g=c.getContext("2d");g.scale(r,r);
+    marker(g,{f,col},anti,17,col===3?(anti?15:19):17,7,css("--"+f),css("--bg"),css("--fg"));el.append(c,name);$("legend").appendChild(el)}
+}
+$("t").innerHTML="<tr><th>Particle<th>Charge<th>Spin<th>Mass<th>Colours<th>States g</tr>"+D.map(d=>`<tr><td>${d.name}<td>${frac(d.q3)}<td>${d.s===.5?"½":d.s}<td>${d.ml}<td>${d.col}<td>${d.name[0]==="W"?d.g+" (6 for the pair)":d.g}</tr>`).join("");
+const ptr=new Map();let moved=0;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);if(ptr.size===1)moved=0});
+cv.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p)return;
+  if(ptr.size===2){const o=[...ptr.values()].find(v=>v.pointerId!==e.pointerId),a=Math.hypot(p.clientX-o.clientX,p.clientY-o.clientY),b=Math.hypot(e.clientX-o.clientX,e.clientY-o.clientY);if(a>10)zoom=Math.max(.6,Math.min(3,zoom*b/a));moved=99}
+  else{const dx=e.clientX-p.clientX,dy=e.clientY-p.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>5){yaw+=dx*.008;pitch=Math.max(0,Math.min(Math.PI/2,pitch+dy*.008));press()}}
+  ptr.set(e.pointerId,e);draw()});
+const up=e=>{if(!ptr.delete(e.pointerId)||moved>5||e.type!=="pointerup")return;const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;
+  const near=pts.map(p=>({p,d:Math.hypot(p.px-mx,p.py-my)})).filter(o=>o.d<=16).sort((a,b)=>a.d-b.d);
+  if(near.length){const stack=near.filter(o=>o.d<=near[0].d+3).map(o=>o.p).sort((a,b)=>a.d.m-b.d.m),i=stack.findIndex(p=>same(p,sel));select(stack[(i+1)%stack.length]);return}
+  let best=null,bd=8;
+  for(const s of segs)for(let i=1;i<s.pl.length;i++){const[ax,ay]=s.pl[i-1],[bx,by]=s.pl[i],vx=bx-ax,vy=by-ay,t=Math.max(0,Math.min(1,((mx-ax)*vx+(my-ay)*vy)/(vx*vx+vy*vy||1))),d=Math.hypot(mx-ax-t*vx,my-ay-t*vy);if(d<bd){bd=d;best=s}}
+  if(best)showProcess(best);else clearSel()};
+function select(p){filter=null;picked=null;for(const b of $("forces").querySelectorAll("button"))b.setAttribute("aria-pressed",false);sel=p;draw();info(p)}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.6,Math.min(3,zoom*(e.deltaY<0?1.1:1/1.1)));draw()},{passive:false});
+function clearSel(){sel=picked=filter=null;for(const b of $("forces").querySelectorAll("button"))b.setAttribute("aria-pressed",false);$("info").textContent=HINT;draw()}
+const HINT="Tap a particle to see its properties and interactions. Tap empty space to clear.";
+$("anti").onchange=clearSel;
+addEventListener("keydown",e=>{if(e.key==="Escape")clearSel()});
+new ResizeObserver(size).observe(cv);
+const themed=()=>{legend();draw();if(sel)info(sel)};legend();
+new MutationObserver(themed).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",themed);
+buildViews();
+<\/script>
+
+</body></html></script>
 <script>
 /* =====================================================================
    1. DATA & DOMAIN MODEL
@@ -1521,6 +1886,159 @@ ev("uni",Ga(13.2),"Heavier elements","from ~13.6 Ga","Stars fuse hydrogen and he
 ev("uni",Ga(6),"Expansion speeds up","~6 Ga","As matter thins out, dark energy's steady push wins and cosmic expansion switches from slowing to speeding up (around redshift 0.6); dark energy has been the largest energy component for the last ~3–4 Gyr. DESI results (2024–25) hint that dark energy may be weakening over time, which is still being tested.",0,0,{wiki:"Accelerating_expansion_of_the_universe",eq:"ä / a > 0  (w ≈ −1 in ΛCDM)",sketch:"expansion"});
 ev("uni",1e11,"Galaxies fade from view","+100 Ga","Accelerating expansion redshifts distant galaxies out of observable range while galaxies of our Local Group coalesce.",0,0,{wiki:"Future_of_an_expanding_universe"});
 ev("uni",1e14,"Last stars fade","+100 Ta","Star formation ceases and low-mass red dwarfs exhaust their fuel, marking the end of the Stelliferous Era.",0,0,{wiki:"Future_of_an_expanding_universe"});
+/* Detailed cards for the Universe lineage and the Big Bang event */
+{
+const stack=(label,parts)=>`<div class="bar-lbl">${label}</div><div class="stack" role="img" aria-label="${label}: ${parts.map(p=>p[0]+" "+p[2]).join(", ")}">${parts.map(([n,w,v,c])=>`<span style="flex:${w} 1 0;background:${c}" title="${n}: ${v}"></span>`).join("")}</div><div class="swatches">${parts.map(([n,w,v,c])=>`<span><i style="background:${c}"></i>${n} ${v}</span>`).join("")}</div>`;
+const DE="#3987e5",DM="#c98500",OM="#199e70",PH="#9085e9",NU="#d55181";
+const composition=stack("Today (share of all energy)",[["Dark energy",68.3,"≈68%",DE],["Dark matter",26.8,"≈27%",DM],["Ordinary matter",4.9,"≈5%",OM]])
+ +stack("At 380,000 years, when the CMB was released (approx.)",[["Dark matter",63,"≈63%",DM],["Ordinary matter",12,"≈12%",OM],["Photons",15,"≈15%",PH],["Neutrinos",10,"≈10%",NU]]);
+
+const size=`<svg viewBox="0 0 340 212" role="img" aria-label="We sit at the centre of a sphere of radius about 46.5 billion light-years; the Hubble radius is about 14.4 billion light-years">
+<circle cx="170" cy="98" r="90" fill="rgba(144,133,233,.10)" stroke="#9085e9" stroke-width="2"/>
+<circle cx="170" cy="98" r="28" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="170" cy="98" r="3.5" fill="#fff"/>
+<text x="170" y="112" font-size="9" text-anchor="middle">us</text>
+<path d="M170 98 L233.6 34.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="246" y="30" font-size="10">radius ≈ 46.5</text><text x="246" y="42" font-size="10">billion ly</text>
+<path d="M142 98 L92 98" stroke="#38bdf8" stroke-width="1"/>
+<text x="4" y="95" font-size="10">Hubble radius</text><text x="4" y="108" font-size="10" class="mu">≈ 14.4 billion ly</text>
+<path d="M80 204 H260 M80 200 V208 M260 200 V208" stroke="#94a3b8"/>
+<rect x="128" y="197" width="84" height="14" fill="#0b1120"/><text x="170" y="208" font-size="10" text-anchor="middle">≈ 93 billion ly</text>
+</svg>`;
+
+const arrow=`<svg viewBox="0 0 340 112" role="img" aria-label="Entropy rises from an ordered early state toward a disordered future">
+<g fill="#38bdf8">${[0,1,2,3,4].map(i=>[0,1,2,3,4].map(j=>`<circle cx="${16+i*8}" cy="${22+j*8}" r="2.6"/>`).join("")).join("")}</g>
+<g fill="#38bdf8">${[[232,18],[251,44],[268,23],[290,55],[311,20],[324,47],[240,62],[260,70],[282,31],[301,70],[322,66],[228,39],[276,52],[297,14],[250,26],[315,36],[270,66],[236,52],[291,42],[307,56],[262,13],[322,13],[246,73],[288,73],[279,16]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join("")}</g>
+<path d="M82 38 H208" stroke="#e2e8f0" stroke-width="2"/><path d="M216 38 L205 32 V44 Z" fill="#e2e8f0"/>
+<text x="148" y="28" font-size="10" text-anchor="middle">entropy increases</text>
+<text x="148" y="54" font-size="10" text-anchor="middle" class="mu">arrow of time →</text>
+<text x="46" y="96" font-size="10" text-anchor="middle">few arrangements</text><text x="46" y="108" font-size="9" text-anchor="middle" class="mu">low S</text>
+<text x="276" y="96" font-size="10" text-anchor="middle">many arrangements</text><text x="276" y="108" font-size="9" text-anchor="middle" class="mu">high S</text>
+</svg>`;
+
+const sBars=[["Supermassive black holes",104.5,"3×10¹⁰⁴"],["Stellar black holes",97.8,"6×10⁹⁷"],["CMB photons",89.3,"2×10⁸⁹"],["Relic neutrinos",89.28,"2×10⁸⁹"],["Stars",81,"~10⁸¹"]];
+const entropy=`<svg viewBox="0 0 340 ${sBars.length*22+22}" role="img" aria-label="Entropy of the observable universe by component, logarithmic scale: ${sBars.map(b=>b[0]+" "+b[2]).join(", ")}">${sBars.map(([n,e,v],i)=>{const w=(e-70)*4.1;return `<text x="126" y="${i*22+14}" font-size="10" text-anchor="end">${n}</text><path d="M132 ${i*22+4}h${w-4}q4 0 4 4v6q0 4-4 4h${-(w-4)}z" fill="#3987e5"><title>${n}: ${v} k_B</title></path><text x="${136+w}" y="${i*22+14}" font-size="10" class="mu">${v}</text>`}).join("")}<text x="132" y="${sBars.length*22+16}" font-size="9" class="mu">length ∝ powers of ten above 10⁷⁰, in k_B</text></svg>`;
+
+Object.assign(B.find(x=>x.id==="uni"),{standardModel:true,cards:[
+ {h:"Composition of the universe",fig:composition,rows:[
+  "Dark energy: drives the accelerating expansion; its nature is unknown. DESI surveys have hinted it may change over time, but this is not established.",
+  "Dark matter: seen through gravity (galaxy rotation, lensing, CMB); no particle has been identified, and none in the Standard Model accounts for it.",
+  "Ordinary matter: everything made of atoms. Most of it is thin gas between galaxies; stars hold less than a tenth. By mass it is mostly hydrogen and helium.",
+  "Today neutrinos add roughly 0.1–0.3% and CMB light about 0.005%. Geometry is flat to within measurement error."]},
+ {h:"Size of the observable universe",fig:size,rows:[
+  "Diameter ≈ 93 billion light-years (≈ 8.8×10²⁶ m).",
+  "Larger than 13.8 billion × 2 because space kept expanding while the oldest light was travelling.",
+  "Contains roughly 10⁵³ kg of ordinary matter, about 10⁸⁰ atoms, and hundreds of billions to perhaps 2 trillion galaxies.",
+  "It is only the region whose signals could have reached us. The whole universe is larger and may be infinite."]},
+ {h:"Time-reversal symmetry (T)",rows:[
+  "T asks: if every motion were run backwards, would it still obey the laws? Newtonian gravity, electromagnetism and quantum mechanics with these forces allow it.",
+  "The weak force breaks it slightly. CP violation was found in kaons in 1964; BaBar observed T violation directly in B mesons in 2012.",
+  "CPT (swap matter with antimatter, mirror space, reverse time) is exact in standard quantum field theory, and no violation has been found.",
+  "The strong force could break T but appears not to (the “strong CP problem”).",
+  "These tiny effects are not what makes eggs break and never unbreak: that is entropy."]},
+ {h:"Entropy and the arrow of time",fig:arrow,rows:[
+  "Boltzmann: S = k_B ln W, where W counts the microscopic arrangements that look the same on large scales.",
+  "Second law: the total entropy of an isolated system almost never decreases, simply because high-entropy states vastly outnumber low-entropy ones.",
+  "The arrow of time therefore needs a very low-entropy beginning (the “Past Hypothesis”). Why it was so special is an open question.",
+  "A smooth early gas is low entropy once gravity counts: clumping into stars and black holes raises it. Life builds local order by exporting more entropy."]},
+ {h:"Where the entropy is today",wide:true,fig:entropy,rows:[
+  "Estimates for the observable universe (Egan & Lineweaver 2010), with large uncertainty on the black-hole figures.",
+  "The cosmic event horizon itself is assigned far more, about 3×10¹²² k_B."]}
+]});
+
+/* The first instants: one vertical time axis shared by forces, structures and explanations */
+LABEL_PRIORITY["Big Bang"]=1000; // names the dot it shares with later events
+{
+const G="#9085e9",S_="#3987e5",EW="#d55181",WK="#c98500",EM="#199e70",ONE="#e2e8f0";
+const path=(d,c,dash)=>`<path d="${d}" stroke="${c}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
+const straight=(x,c,dash)=>path(`M${x} 0V100`,c,dash);
+const bend=(a,b,c,dash)=>path(`M${a} 0C${a} 30 ${b} 12 ${b} 42V100`,c,dash);
+const four=straight(14,G)+straight(38,S_)+straight(62,WK)+straight(86,EM);
+const lanes=[
+ straight(50,ONE,"2 5"),
+ bend(50,14,G)+bend(50,62,ONE,"6 4"),
+ straight(14,G)+bend(62,38,S_)+bend(62,74,EW),
+ straight(14,G)+straight(38,S_)+straight(74,EW),
+ straight(14,G)+straight(38,S_)+bend(74,62,WK)+bend(74,86,EM)];
+const tag={0:["all one?",54],1:["GUT?",66],3:["electro-<br>weak",46]};
+
+const dot=(x,y,c,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const q=(x,y,l)=>dot(x,y,l==="u"?"#c98500":"#199e70")+`<text x="${x}" y="${y+3}" font-size="8" text-anchor="middle" style="fill:#0b1120;font-weight:700">${l}</text>`;
+const P=(x,y)=>dot(x,y,"#d55181"),N=(x,y)=>dot(x,y,"#94a3b8"),e=(x,y)=>dot(x,y,"#38bdf8",3.5);
+const icon=(body,name,force)=>`<svg viewBox="0 0 100 46" aria-hidden="true">${body}</svg><b>${name}</b><span>${force}</span>`;
+const made={
+ 5:icon(q(14,14,"u")+q(34,31,"d")+q(62,13,"u")+q(82,33,"d")+e(18,37)+e(52,32),"Quarks, gluons, leptons","elementary particles"),
+ 6:icon(`<circle cx="26" cy="23" r="21" fill="none" stroke="#d55181"/>`+q(19,17,"u")+q(34,18,"u")+q(26,31,"d")+`<circle cx="74" cy="23" r="21" fill="none" stroke="#94a3b8"/>`+q(67,17,"d")+q(82,18,"d")+q(74,31,"u"),"Protons, neutrons","strong force"),
+ 9:icon(P(43,17)+N(56,20)+N(43,30)+P(55,32),"Nuclei","residual strong force"),
+ 11:icon(`<ellipse cx="50" cy="23" rx="36" ry="19" fill="none" stroke="#475569"/>`+P(46,19)+N(55,21)+N(46,28)+P(54,29)+e(15,20)+e(85,27),"Atoms","electromagnetism"),
+ 12:icon(`<circle cx="50" cy="23" r="21" fill="#fbbf24" opacity=".25"/>`+dot(50,23,"#fbbf24",13),"Stars","gravity + fusion"),
+ 13:icon(`<g fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"><path d="M50 23c6-6 20-2 18 8s-22 16-36 6"/><path d="M50 23c-6 6-20 2-18-8s22-16 36-6"/></g>`+dot(50,23,"#fde68a",5),"Galaxies, cosmic web","gravity, dark matter")};
+const SP="#d55181",MK="#c98500",BU="#199e70";
+const epochs=[
+ ["< 10⁻⁴³ s","> 10³² K","Planck epoch","Quantum gravity is needed and there is no tested theory. All four forces may have been one.",SP],
+ ["~10⁻⁴³ s","~10³² K","Gravity separates","The other three forces are presumed still unified (hypothetical).",SP],
+ ["~10⁻³⁶ s","~10²⁸ K","Strong force separates","End of the proposed grand unification (GUT) era (hypothetical).",SP],
+ ["~10⁻³⁶–10⁻³² s","reheats after","Cosmic inflation","Space expands by a factor of at least 10²⁶. Quantum fluctuations become the seeds of galaxies. Leading model, timing uncertain.",SP],
+ ["~10⁻¹² s","~10¹⁵ K","Electroweak splitting","The Higgs field takes a non-zero value: electromagnetism and the weak force become distinct; W, Z, quarks and charged leptons gain mass. Tested at collider energies.",MK],
+ ["10⁻¹²–10⁻⁵ s","> 2×10¹² K","Quark–gluon plasma","Quarks and gluons move freely. A tiny excess of matter over antimatter (about 1 part in a billion), of unknown origin, must exist by now.",MK],
+ ["~10⁻⁵ s","~2×10¹² K","Protons and neutrons form","Quarks are confined into hadrons. Most hadrons and antihadrons annihilate, leaving the small matter excess.",MK],
+ ["~1 s","~10¹⁰ K","Neutrinos break free","Weak interactions become too slow. Neutron-to-proton ratio starts to freeze (about 1:6, later 1:7 by decay).",BU],
+ ["~1–10 s","~5×10⁹ K","Electrons and positrons annihilate","Only the slight excess of electrons survives, balancing the protons.",BU],
+ ["~3–20 min","~10⁹–3×10⁸ K","First nuclei","Big Bang nucleosynthesis: by mass about 75% hydrogen and 25% helium-4, with traces of deuterium, helium-3 and lithium.",BU],
+ ["~50,000 yr","~9,000 K","Matter overtakes radiation","Dark-matter clumps can now grow steadily.","#3987e5"],
+ ["~380,000 yr","~3,000 K","First atoms","Electrons join nuclei; light travels freely and is seen today as the CMB.","#3987e5"],
+ ["~100–200 Myr","","First stars","Gas falls into dark-matter halos and ignites, forging heavier elements.","#3987e5"],
+ ["~0.3–1 Gyr","","Galaxies assemble","Small galaxies merge into larger ones, then groups, clusters and the cosmic web.","#3987e5"]];
+const head=`<div class="ep ep-head"><div>Time<small>temperature</small></div><div class="ep-f">${[["Gravity",14],["Strong",38],["Weak",62],["Electro&shy;magnetic",86]].map(([n,x])=>`<span style="left:${x}%">${n.replace("&shy;","")}</span>`).join("")}</div><div class="ep-s">Structures</div><div class="ep-t">What happens</div></div>`;
+const chart=`<div class="epochs">${head}${epochs.map(([t,T,n,d],i)=>`<div class="ep${i>=5?" built":""}${i===5?" first":""}${i===13?" last":""}"><div class="ep-time">${t}<small>${T}</small></div><div class="ep-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lanes[i]||four}</svg>${tag[i]?`<em style="left:${tag[i][1]}%">${tag[i][0]}</em>`:""}</div><div class="ep-s">${made[i]||""}</div><div class="ep-t"><b>${n}</b><br>${d}</div></div>`).join("")}</div>`;
+
+Object.assign(E.find(x=>x.title==="Big Bang"),{cards:[
+ {h:"The first instants: forces, structures and events on one time axis",wide:true,fig:chart,rows:[
+  "Read downwards. Rows share the same moment across all columns; row height is not proportional to time.",
+  "Dashed and dotted force lines are unconfirmed theory; only the electroweak split is experimentally established.",
+  "Times before about 10⁻¹² s are extrapolation; times and temperatures are order-of-magnitude.",
+  "Each structure could form only once the universe was cool enough that collisions no longer tore it apart."]}
+]});
+}
+}
+/* Chemical composition: Milky Way, Sun / Solar System, Earth */
+{
+const bars=(label,rows,max=Math.max(...rows.map(r=>r[1])))=>`<div class="bar-lbl">${label}</div><div class="hb" role="table" aria-label="${label}">${rows.map(([n,v,t])=>`<div role="row"><span role="cell">${n}</span><i role="presentation"><b style="width:${Math.max(v/max*100,.6)}%"></b></i><span role="cell">${t??v+"%"}</span></div>`).join("")}</div>`;
+const set=(id,cards)=>Object.assign(B.find(x=>x.id===id),{cards});
+
+set("mw",[
+ {h:"What the Milky Way is made of",fig:bars("Share of total mass, if the total is about 10¹² Suns (very approximate)",[["Dark matter",93,"≈93%"],["Stars and remnants",5,"≈5%"],["Gas and dust",1.5,"≈1–2%"]],100),rows:[
+  "Measurements of the total mass still differ by several times, from about 2×10¹¹ to 1.5×10¹² Suns; a lighter galaxy means a smaller dark-matter share.",
+  "The central black hole, Sagittarius A*, is about 4 million Suns: a negligible part of the whole."]},
+ {h:"Chemical composition of its gas and stars",fig:bars("Typical of the disc today, by mass (approximate)",[["Hydrogen",72,"≈70–74%"],["Helium",27,"≈25–28%"],["All heavier",1.5,"≈1–2%"]],100),rows:[
+  "Dark matter is not made of chemical elements, so these shares apply only to ordinary matter.",
+  "Heavier elements are richer toward the centre and much scarcer in the old halo stars. Each generation of stars adds more.",
+  "Dust, about 1% of the interstellar gas by mass, holds much of the carbon, silicon and iron between the stars."]}
+]);
+
+set("sun",[
+ {h:"Chemical composition of the Sun and Solar System",fig:bars("Sun’s surface layers, by mass",[["Hydrogen",74.4],["Helium",24.2],["All heavier",1.4]],100)+bars("Inside that 1.4% (share of the Sun’s total mass)",[["Oxygen",.58],["Carbon",.26],["Neon",.17],["Iron",.12],["Nitrogen",.07],["Silicon",.07],["Magnesium",.06],["Sulfur",.03]]),rows:[
+  "The Sun holds about 99.86% of the Solar System’s mass, so its mix is essentially that of the whole system.",
+  "At birth the mix was about 71% hydrogen, 27% helium and 1.5% heavier elements; some helium and metals have since sunk below the surface.",
+  "In the core, fusion has already turned much of the hydrogen into helium."]},
+ {h:"Where the rest of the mass is",fig:bars("Share of Solar System mass",[["Sun",99.86],["Jupiter",.095],["Saturn",.029],["Everything else",.016]],100),rows:[
+  "Jupiter and Saturn: mostly hydrogen and helium.",
+  "Uranus and Neptune: largely water, ammonia and methane “ices” around rock, under hydrogen–helium envelopes.",
+  "Mercury, Venus, Earth and Mars: rock (silicates) and iron, having kept little hydrogen or helium.",
+  "Asteroids are mostly rock and metal; comets and Kuiper belt objects are rich in ices."]}
+]);
+
+set("earth",[
+ {h:"Chemical composition of the whole Earth",fig:bars("By mass (model estimate)",[["Iron",31.9],["Oxygen",30],["Magnesium",15.4],["Silicon",15.3],["Nickel",1.8],["Calcium",1.7],["Aluminium",1.6],["Sulfur",1.1],["All others",1.2]]),rows:[
+  "Iron and nickel sank to form the core, about a third of Earth’s mass; the rocky mantle is about two thirds; the crust is under 1%.",
+  "The deep interior cannot be sampled: estimates combine meteorites, mantle rocks and seismology."]},
+ {h:"Crust",fig:bars("Continental and oceanic crust, by mass (approx.)",[["Oxygen",46],["Silicon",28],["Aluminium",8.2],["Iron",5.6],["Calcium",4.2],["Sodium",2.4],["Magnesium",2.3],["Potassium",2.1],["All others",1.2]]),rows:["Mostly silicate minerals."]},
+ {h:"Atmosphere and oceans",fig:bars("Dry air, by volume",[["Nitrogen",78.08],["Oxygen",20.95],["Argon",.93],["Carbon dioxide",.043,"≈0.043%"]],100)+bars("Seawater, by mass",[["Oxygen",86,"≈86%"],["Hydrogen",11,"≈11%"],["Chlorine",1.9,"≈1.9%"],["Sodium",1.1,"≈1.1%"]],100),rows:[
+  "Water vapour, not counted in dry air, varies from nearly zero to about 4%.",
+  "Most of the oxygen in the air comes from photosynthesis."]}
+]);
+}
+
 ev("mw",4.5e9,"Andromeda merger?","+4–10 Ga","Gravitational interaction with Andromeda (M31). A 2025 dynamical study (Sawala et al.) put the merger probability within 10 billion years near 50%, revising older assumptions of certainty.",0,0,{wiki:"Andromeda–Milky_Way_collision",sketch:"andromeda"});
 ev("sun",Ga(4.57),"Solar System","4.57 Ga","Dated from calcium–aluminium-rich inclusions (CAIs) in primitive meteorites, marking condensation of the Sun and protoplanetary disc.",0,0,{wiki:"Formation_and_evolution_of_the_Solar_System"});
 ev("sun",5e9,"Sun leaves main sequence","+5 Ga","Core hydrogen depletes; the core contracts and heats while the outer layers swell into a subgiant and red giant.",0,0,{wiki:"Sun"});
@@ -4305,6 +4823,19 @@ function show(item){
     }
     extras.appendChild(w);
   }
+  if(item.cards){
+    const w=document.createElement("div");w.className="info-cards";
+    for(const c of item.cards){
+      const card=document.createElement("section");card.className="info-card"+(c.wide?" wide":"");
+      const h=document.createElement("h3");h.textContent=c.h;card.appendChild(h);
+      if(c.fig){const f=document.createElement("div");f.innerHTML=c.fig;card.appendChild(f)}
+      if(c.rows){const ul=document.createElement("ul");for(const t of c.rows){const li=document.createElement("li");li.textContent=t;ul.appendChild(li)}card.appendChild(ul)}
+      w.appendChild(card);
+    }
+    extras.appendChild(w);
+  }
+  $("panel").classList.toggle("rich",!!item.cards);
+  $("sm-open").hidden=!item.standardModel;
   if(item.note){const nn=document.createElement("div");nn.className="pop-note";nn.textContent=item.note;nn.style.cssText="margin-top:8px;font-size:.78em;opacity:.7";extras.appendChild(nn)}
 
   draw();
@@ -4450,6 +4981,7 @@ $("scalesel").onchange=()=>{
   setWindow(sc,a,b,curView==="All");draw();
 };
 document.addEventListener("keydown",e=>{
+  if($("sm-dialog").open)return;
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.("select,input,textarea"))return;
   if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}
   else if(e.key==="ArrowRight"){e.preventDefault();step(1)}
@@ -4461,6 +4993,19 @@ $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 new ResizeObserver(()=>{if(scroller.clientWidth!==W)layout()}).observe(scroller);
 setWindow("log",Ga(13.8),0,true);$("viewsel").value="All";layout();
 loadCredits();
+{const dlg=$("sm-dialog"),fr=$("sm-frame");
+  // The viewer is a self-contained page: it runs in its own frame, built on first open.
+  fr.addEventListener("load",()=>{
+    const d=fr.contentDocument;
+    // Escape first clears the viewer's selection; with nothing selected it closes the viewer.
+    d?.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.getElementById("info")?.textContent.startsWith("Tap a particle"))dlg.close()},true);
+  });
+  $("sm-open").onclick=()=>{
+    dlg.showModal();
+    if(!fr.hasAttribute("srcdoc"))fr.srcdoc=$("sm-src").textContent.replace(/<\\\/script/g,"</scr"+"ipt");
+  };
+  $("sm-close").onclick=()=>dlg.close();
+}
 </script>
 </body>
 </html>
