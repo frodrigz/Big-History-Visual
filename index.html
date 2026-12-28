@@ -263,7 +263,7 @@ function states(){
     else add(false,null,d.q3/3,0)}
   return out}
 const same=(a,b)=>a&&b&&a.d===b.d&&a.anti===b.anti&&a.hand===b.hand&&a.t3===b.t3;
-function label(p){const d=p.d;let t=d.sym;if(p.anti)t=d.f==="q"?"anti-"+t:d.q3?t+"⁺":"anti-"+t;return p.hand?t+" "+p.hand:t}
+function label(p){const d=p.d;let t=d.sym;if(p.anti)t=d.f==="l"&&d.q3?t+"⁺":(t[0]+"\u0304"+t.slice(1)).normalize("NFC");return p.hand?t+" "+p.hand:t}
 // orthographic projection, fitted so the whole box (plus room for labels) is always in view
 function rot([X,Y,Z]){const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),a=X*c-Y*s,b=X*s+Y*c;return[a,Z*cp+b*sp,b*cp-Z*sp]}
 let fit={S:1,cx:0,cy:0};
@@ -424,9 +424,9 @@ function process(e){
     // f turns into f' and a W, which then makes a lepton and a neutrino
     const hi=a.d.m>=b.d.m?a:b,lo=hi===a?b:a,w=W3(Q(hi)-Q(lo)),el=P(get("e"),w.q>0),nu=P(get("νe"),w.q<0);
     const free=hi.d.m>lo.d.m+5.11e5;
-    let body=leg(10,45,82,45,hi,label(hi))+leg(82,45,232,14,lo,label(lo))+leg(82,45,160,86,w,w.d.sym,1)+leg(160,86,236,62,el,el.q<0?"e⁻":"e⁺")+leg(160,86,236,112,nu,w.q<0?"anti-νe":"νe",1)+dot(82,45)+dot(160,86);
-    const ex=hi.d.sym==="d"&&lo.d.sym==="u"&&!hi.anti?" Inside a neutron this is beta decay: n → p + e⁻ + anti-νe.":hi.d.sym==="μ"?" This is how muons decay.":hi.d.sym==="t"?" The top is heavy enough to emit a real W.":hi.d.sym==="u"||lo.d.sym==="u"&&hi.d.sym==="d"?"":"";
-    return{svg:svg(body),title:`${label(hi)} → ${label(lo)} + ${w.d.sym}, then ${w.d.sym} → ${el.q<0?"e⁻":"e⁺"} + ${w.q<0?"anti-νe":"νe"}`,
+    let body=leg(10,45,82,45,hi,label(hi))+leg(82,45,232,14,lo,label(lo))+leg(82,45,160,86,w,w.d.sym,1)+leg(160,86,236,62,el,el.q<0?"e⁻":"e⁺")+leg(160,86,236,112,nu,w.q<0?"ν̄e":"νe",1)+dot(82,45)+dot(160,86);
+    const ex=hi.d.sym==="d"&&lo.d.sym==="u"&&!hi.anti?" Inside a neutron this is beta decay: n → p + e⁻ + ν̄e.":hi.d.sym==="μ"?" This is how muons decay.":hi.d.sym==="t"?" The top is heavy enough to emit a real W.":hi.d.sym==="u"||lo.d.sym==="u"&&hi.d.sym==="d"?"":"";
+    return{svg:svg(body),title:`${label(hi)} → ${label(lo)} + ${w.d.sym}, then ${w.d.sym} → ${el.q<0?"e⁻":"e⁺"} + ${w.q<0?"ν̄e":"νe"}`,
       text:(free?"The starting particle is heavy enough for this to happen on its own.":"This needs energy from outside, because the starting particle is not heavy enough to decay this way.")+ex+" The electron channel is one of several the W can take."}}
   if(isF(A)||isF(B)){
     const f=isF(A)?a:b,bos=isF(A)?b:a,k=base(bos.d);
@@ -3651,6 +3651,107 @@ for(const [t,eq] of Object.entries({
 })();
 
 
+/* LIFE: molecular and genetic basis, cell types, biochemistry and anatomy, introduced where they appear */
+{
+const box=(x,y,w,h,c,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${c}" stroke-width="1.8"/><text x="${x+w/2}" y="${y+(s?18:h/2+4)}" font-size="12" font-weight="700" text-anchor="middle">${t}</text>${s?`<text x="${x+w/2}" y="${y+32}" font-size="9" text-anchor="middle" class="mu">${s}</text>`:""}`;
+const arr=(x1,x2,y,t)=>`<path d="M${x1} ${y}H${x2}m-6-4l6 4-6 4" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="${(x1+x2)/2}" y="${y+16}" font-size="8.5" text-anchor="middle" class="mu">${t}</text>`;
+const dogma=`<svg viewBox="0 0 340 96" role="img" aria-label="DNA is copied by replication, transcribed into RNA, and RNA is translated into protein">
+${box(4,24,66,42,"#38bdf8","DNA","storage")}${arr(74,133,45,"transcription")}${box(137,24,66,42,"#a78bfa","RNA","message")}${arr(207,266,45,"translation")}${box(270,24,66,42,"#34d399","Protein","function")}
+<path d="M20 24C16 2 56 2 52 22m-6-6l6 7 4-9" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="62" y="12" font-size="8.5" class="mu">replication</text>
+<text x="170" y="88" font-size="9" text-anchor="middle" class="mu">3 RNA letters (a codon) specify 1 amino acid · ribosomes do the reading</text></svg>`;
+const lab=(x,y,t,a="start")=>`<text x="${x}" y="${y}" font-size="9" text-anchor="${a}">${t}</text>`;
+const ln=d=>`<path d="${d}" stroke="#64748b" fill="none"/>`;
+const prok=`<svg viewBox="0 0 340 130" role="img" aria-label="Prokaryotic cell: wall, membrane, nucleoid DNA, plasmid, ribosomes and flagellum">
+<rect x="70" y="30" width="160" height="66" rx="33" fill="#2dd4bf22" stroke="#2dd4bf" stroke-width="4"/><rect x="76" y="36" width="148" height="54" rx="27" fill="none" stroke="#99f6e4" stroke-width="1"/>
+<path d="M118 62c8-20 30 6 40-8s28 2 16 14-30-6-36 6-28 2-20-12z" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="196" cy="70" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/>
+${[[96,52],[100,72],[186,48],[206,58],[140,82],[170,80],[112,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fbbf24"/>`).join("")}
+<path d="M230 62c14-14 18 14 32 0s18 14 32 0" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+${ln("M84 34L60 18")}${lab(58,15,"wall + membrane","middle")}${ln("M146 56L150 18")}${lab(150,14,"nucleoid (DNA)","middle")}${ln("M198 77L214 108")}${lab(214,119,"plasmid","middle")}${ln("M100 74L84 108")}${lab(84,119,"ribosomes","middle")}${lab(280,44,"flagellum","middle")}</svg>`;
+const euk=`<svg viewBox="0 0 340 170" role="img" aria-label="Eukaryotic cell: nucleus, mitochondria, endoplasmic reticulum, Golgi apparatus, lysosome and membrane">
+<ellipse cx="170" cy="85" rx="102" ry="68" fill="#34d39918" stroke="#34d399" stroke-width="2.5"/>
+<circle cx="150" cy="82" r="27" fill="#38bdf833" stroke="#38bdf8" stroke-width="2"/><circle cx="142" cy="76" r="7" fill="#38bdf8"/>
+<path d="M180 62c12 10 12 32 0 42M188 56c16 14 16 40 0 54" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<g fill="#fb923c33" stroke="#fb923c" stroke-width="1.8"><ellipse cx="222" cy="62" rx="18" ry="9" transform="rotate(25 222 62)"/><ellipse cx="112" cy="122" rx="18" ry="9" transform="rotate(-15 112 122)"/></g>
+<path d="M200 122q22 8 42-4M202 129q20 8 38-3M206 136q16 6 30-3" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="108" cy="54" r="8" fill="#f472b6"/>
+${ln("M142 57L120 16")}${lab(116,12,"nucleus","middle")}${ln("M230 56L274 32")}${lab(276,30,"mitochondrion")}${ln("M192 76L276 84")}${lab(278,87,"ER")}${ln("M236 126L276 140")}${lab(278,143,"Golgi")}${ln("M101 52L62 40")}${lab(60,38,"lysosome","end")}${ln("M72 100L58 112")}${lab(56,116,"membrane","end")}</svg>`;
+const plant=`<svg viewBox="0 0 340 150" role="img" aria-label="Chloroplast: thylakoid stacks capture light, the stroma fixes carbon">
+<ellipse cx="170" cy="74" rx="112" ry="52" fill="#84cc1622" stroke="#84cc16" stroke-width="2.5"/><ellipse cx="170" cy="74" rx="103" ry="44" fill="none" stroke="#84cc16"/>
+${[118,170,222].map(x=>[0,1,2,3].map(i=>`<rect x="${x-19}" y="${54+i*11}" width="38" height="8" rx="4" fill="#22c55e"/>`).join("")).join("")}<path d="M137 73H151M189 73H203" stroke="#22c55e" stroke-width="3"/>
+${lab(62,12,"light + H₂O → O₂","middle")}${ln("M110 52L70 18")}${lab(280,12,"CO₂ → sugar (stroma)","middle")}${ln("M246 66L276 18")}${lab(170,142,"thylakoid stacks (light reactions)","middle")}${ln("M170 100V132")}</svg>`;
+const egg=`<svg viewBox="0 0 340 160" role="img" aria-label="Amniotic egg: shell, chorion, amnion around the embryo, yolk sac and allantois">
+<ellipse cx="170" cy="80" rx="108" ry="70" fill="#1e293b" stroke="#e2e8f0" stroke-width="3"/><ellipse cx="170" cy="80" rx="100" ry="62" fill="none" stroke="#94a3b8"/>
+<circle cx="150" cy="66" r="32" fill="#38bdf833" stroke="#38bdf8" stroke-width="1.8"/><path d="M140 52c18-4 28 16 14 28-10 6-20 0-16-8 6 4 14-2 8-10-4-4-12 0-6-10z" fill="#fda4af"/>
+<circle cx="156" cy="116" r="22" fill="#fbbf24"/><ellipse cx="218" cy="78" rx="28" ry="36" fill="#a78bfa44" stroke="#a78bfa" stroke-width="1.8"/>
+${ln("M124 48L66 30")}${lab(64,28,"amnion","end")}${ln("M138 122L66 134")}${lab(64,137,"yolk sac","end")}${ln("M238 66L286 40")}${lab(288,38,"allantois")}${ln("M264 102L286 116")}${lab(288,119,"chorion")}${ln("M230 24L278 14")}${lab(280,14,"shell")}</svg>`;
+
+const C=(h,rows,fig)=>({h,rows,fig});
+const L={
+luca:[
+ C("What counts as life",["A self-maintaining chemical system, enclosed by a boundary, that takes in energy and matter, reproduces with heredity, and evolves by natural selection. There is no single agreed definition; viruses sit on the border."]),
+ C("Molecules of life",["Built mainly from carbon, hydrogen, nitrogen, oxygen, phosphorus and sulfur, in water.","Nucleic acids (DNA, RNA): chains of nucleotides that store and carry information.","Proteins: chains of 20 standard amino acids that fold into enzymes, structures, pumps and signals.","Lipids: form double-layered membranes. Carbohydrates: fuel, storage and structure."]),
+ C("Genetic basis",["DNA is a double helix; A pairs with T and G with C, so each strand is a template for the other. RNA uses U in place of T.","A gene is a stretch of DNA that yields a functional RNA or protein. The genetic code is nearly universal, a strong sign of common ancestry.","Copying errors (mutations) create variation; natural selection, genetic drift and gene flow change how common variants are.","Microbes also pass genes sideways (horizontal gene transfer), so the deep tree of life is partly a web."],dogma),
+ C("Energy and metabolism",["ATP is the common energy currency.","Cells pump protons (or sodium ions) across a membrane and let them flow back through ATP synthase, a rotary molecular machine.","Enzymes speed reactions by many orders of magnitude; metabolism links them into cycles and pathways."]),
+ C("Origin of life and LUCA",["Proposed settings include deep-sea alkaline vents and warm ponds on land; neither is established.","The “RNA world” hypothesis: RNA once both stored information and catalysed reactions. Ribosomes still build proteins with an RNA catalyst.","A 2024 reconstruction suggests LUCA was an anaerobe with about 2,600 proteins and an early antiviral immune system."])],
+bac:[
+ C("Prokaryotic cell",["No nucleus; usually a circular chromosome in the nucleoid, often with small extra plasmids. Typically 0.5–5 µm.","70S ribosomes; a wall of peptidoglycan (the target of penicillin). Reproduce by binary fission."],prok),
+ C("Biochemistry",["Photosynthesis, respiration with oxygen, nitrate or sulfate, fermentation, and nitrogen fixation.","Genes are shared by conjugation, transformation and viruses, which spreads antibiotic resistance."])],
+cya:[C("Oxygenic photosynthesis",["6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂ (overall).","Two photosystems in series split water on thylakoid membranes, making ATP and NADPH; the Calvin cycle then fixes CO₂ with the enzyme RuBisCO.","Some species also fix nitrogen, often in specialised cells called heterocysts."])],
+arc:[C("Archaeal cells",["Look like bacteria but differ deeply: membranes of ether-linked lipids, no peptidoglycan, and gene-reading machinery closer to ours.","Some make methane, a metabolism found only in archaea. Many tolerate heat, acid or salt, but many live in ordinary soils, oceans and guts.","Asgard archaea carry genes once thought unique to eukaryotes, pointing to our host ancestor."])],
+euk:[
+ C("Eukaryotic cell",["Nucleus with linear chromosomes wrapped around histones; typically 10–100 µm.","Endoplasmic reticulum and Golgi build, modify and ship proteins and lipids; lysosomes recycle.","A cytoskeleton (actin, microtubules) moves cargo and changes cell shape.","Mitochondria, with their own DNA, run the citric acid cycle and respiration."],euk),
+ C("Genes and inheritance",["Genes are often split into exons and introns; splicing can make several proteins from one gene.","Mitosis copies cells; meiosis halves the chromosome number and shuffles genes, the basis of sex."])],
+pla:[C("Plant cell and chloroplast",["Cellulose wall, large central vacuole, and chloroplasts descended from cyanobacteria, with their own DNA.","Plants also have mitochondria: they respire as well as photosynthesise."],plant),
+ C("Anatomy on land",["Cuticle against drying, stomata for gas exchange, roots, and vascular tissue: xylem carries water, phloem carries sugars.","Lignin stiffens wood. Life cycles alternate between haploid and diploid generations."])],
+flo:[C("Flower anatomy",["Sepals, petals, stamens (pollen) and carpels (ovules).","Double fertilization makes both the embryo and its food store, endosperm; the ovary becomes a fruit."])],
+fun:[C("Fungal cells and structure",["Grow as threads (hyphae) forming a mycelium, or as single cells (yeasts). Walls contain chitin.","They secrete enzymes and absorb the products; some break down lignin.","Mycorrhizal partnerships with roots trade minerals for sugars."])],
+ani:[C("Animal cells and tissues",["No cell walls; cells are held by collagen-rich extracellular matrix and junctions.","Main tissues: epithelium, connective, muscle and nerve. Sponges lack most of these.","Neurons signal with electrical impulses and chemical synapses; muscle contracts by myosin pulling on actin.","Hox and other regulatory genes lay out the body during development."])],
+bil:[C("Bilaterian body plan",["Three embryonic layers: ectoderm (skin, nerves), mesoderm (muscle, blood, skeleton) and endoderm (gut lining).","A through-gut from mouth to anus and, usually, a head with concentrated nerves and sense organs."])],
+art:[C("Arthropod anatomy",["Chitin exoskeleton, shed to grow; segmented body and jointed limbs.","Insects: head, thorax with six legs (and often wings), abdomen; air tubes (tracheae) deliver oxygen; compound eyes."])],
+tri:[C("Trilobite anatomy",["Head shield, segmented thorax and tail shield, divided lengthwise into three lobes.","Compound eyes with calcite lenses; feathery gill branches on the limbs."])],
+edi:[C("Body forms",["Flat, quilted or frond-like, mostly without obvious mouth or gut; many may have absorbed food through their surface. Their relation to living animals is debated."])],
+ver:[C("Vertebrate anatomy",["Skull, vertebrae, and a dorsal nerve cord enlarged into a brain.","Gills, a chambered heart, closed circulation with haemoglobin in red cells, kidneys.","Jaws, which evolved from skeletal supports of the throat region, opened up active predation.","Adaptive immunity (antibodies, lymphocytes) arose early in jawed vertebrates."])],
+tet:[C("Moving onto land",["Fin bones became upper arm, forearm, wrist and digits: the same pattern is in your arm.","Lungs, a neck free of the shoulder girdle, stronger ribs and hips."])],
+amp:[C("Anatomy",["Permeable, glandular skin that also exchanges gas; three-chambered heart.","Metamorphosis from gilled larva to adult in many species, driven by thyroid hormone."])],
+rep:[C("Anatomy",["Keratin scales, water-saving kidneys that excrete uric acid, breathing powered by the ribs.","Most are ectotherms, warmed mainly by their surroundings."])],
+din:[C("Anatomy",["Hip socket open, legs held directly under the body.","Theropods and sauropods had air sacs and air-filled bones; many theropods had feathers."])],
+brd:[C("Bird anatomy",["Feathers, wishbone, keeled breastbone anchoring flight muscles, fused hand bones.","One-way airflow through lungs with air sacs, four-chambered heart, warm-blooded."])],
+pte:[C("Wing anatomy",["A skin-and-muscle membrane held by a hugely lengthened fourth finger; hollow bones; fine body filaments (pycnofibres)."])],
+mam:[C("Mammal anatomy",["Hair, mammary glands, diaphragm, four-chambered heart, warm-blooded metabolism.","Three middle-ear bones; two of them began as jaw-joint bones.","A layered neocortex; most (placentals) feed the embryo through a placenta."])],
+pri:[C("Primate anatomy",["Opposable thumbs or big toes, nails and touch pads, overlapping visual fields; several groups have three-colour vision."])],
+ape:[C("Ape anatomy",["No tail, mobile shoulder for hanging, broad chest, large brain for body size, long childhood."])],
+hom:[C("Toward upright walking",["Skull opening for the spinal cord moving forward under the head, changes in pelvis and thigh bone, smaller canine teeth."])],
+aus:[C("Anatomy",["Bowl-shaped pelvis, angled thigh bones and arched feet for walking; long arms and curved fingers still useful for climbing."])],
+par:[C("Chewing apparatus",["Huge molars with thick enamel, flaring cheekbones and a crest on the skull anchoring the jaw muscles."])],
+gen:[C("Trends in Homo",["Brains grew from about 600 cm³ to about 1,400 cm³ (not in every species); teeth and jaws shrank; longer legs for walking far."])],
+ere:[C("Anatomy",["Brain roughly 550–1,100 cm³, thick brow ridges, tall body with long legs, narrower gut and rib cage than earlier hominins."])],
+flr:[C("Anatomy",["Brain about 400 cm³, small body, large feet; often explained by dwarfing on an island."])],
+nea:[C("Anatomy and genes",["Stocky body, large nose, brow ridge, brain as large as ours or larger.","Most people with ancestry outside Africa carry roughly 1–2% Neanderthal DNA."])],
+den:[C("Known mostly from DNA",["Molecular evidence (genomes and ancient proteins) identifies them; large teeth and jaws.","An EPAS1 gene variant from Denisovan-like ancestors helps Tibetans live at high altitude."])],
+sap:[C("Body and brain",["Round braincase (about 1,350 cm³), flat face, chin.","A low larynx and fine breathing control support speech."]),
+ C("Human genome",["About 3.1 billion base pairs per set, in 23 pairs of chromosomes per body cell, plus small mitochondrial DNA.","About 20,000 protein-coding genes, only 1–2% of the DNA; much of the rest regulates genes or has no known function.","Any two people differ in about 0.1% of single DNA letters."])]};
+for(const [id,cards] of Object.entries(L))Object.assign(B.find(x=>x.id===id),{cards});
+
+const ev_={
+"Life (LUCA)":L.luca,
+"Stromatolites":[C("Microbial mats",["Layered communities: photosynthesisers on top, other metabolisms below. Sticky films trap grains and precipitate minerals, layer on layer."])],
+"Great Oxidation":[C("Chemical consequences",["Oxygen oxidised dissolved iron and reduced methane, and built an ozone layer.","It was toxic to many anaerobes but made possible aerobic respiration, which yields about 30 ATP per glucose against 2 from fermentation."])],
+"Eukaryotes (mitochondria join)":L.euk,
+"Multicellularity":[C("What it takes",["Cells that stick together, communicate, and switch on different genes to specialise, with some giving up reproduction. It evolved many times independently."])],
+"Plants on land":L.pla.slice(1),
+"Flowers":L.flo,
+"Early animals":L.ani,
+"Cambrian explosion":[C("New structures",["Mineral shells and skeletons, eyes with lenses, limbs, gills and guts appear widely in the fossil record; predation drove an arms race."]),...L.bil],
+"Insects":L.art,
+"Amniotes":[C("The amniotic egg",["Amnion: fluid cushion around the embryo. Yolk sac: food. Allantois: waste store and breathing. Chorion: gas exchange under the shell."],egg),C("Two great branches",["Synapsids (the mammal line) and sauropsids (reptiles and birds), told apart by skull openings."])],
+"Onto land":L.tet,
+"True mammals":L.mam,
+"“Lucy”":L.aus,
+"Early Homo":L.gen,
+"Homo sapiens":L.sap,
+"Chimp–human split":[C("Genetics",["Human and chimpanzee DNA differ by about 1.2% in single letters, more when insertions and deletions are counted. Human chromosome 2 is a fusion of two ancestral ones."])]};
+const inLife=new Set(B.filter(x=>L[x.id]).map(x=>x.id));
+for(const e of E)if(inLife.has(e.b)&&ev_[e.title])e.cards=ev_[e.title];
+}
 </script>
 <script>/* =====================================================================
    2. RENDERING & VIEW STATE
