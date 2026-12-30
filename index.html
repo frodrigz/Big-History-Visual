@@ -136,6 +136,18 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
 .hb>div{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:.72rem;line-height:1.7}
 .hb i{display:block;height:9px}.hb b{display:block;height:100%;background:#3987e5;border-radius:0 4px 4px 0}
 .hb span:last-child{color:#94a3b8;font-variant-numeric:tabular-nums}
+.mix{display:flex;gap:2px;margin-top:5px;height:17px}
+.seg{position:relative;min-width:4px;outline:none;cursor:help}
+.seg>span{display:flex;flex-wrap:wrap;height:17px;overflow:hidden;background:var(--c);justify-content:center}
+.seg:first-child>span{border-radius:4px 0 0 4px}.seg:last-child>span{border-radius:0 4px 4px 0}
+.seg i{width:0;height:17px}.seg b{font-size:.66rem;line-height:17px;font-weight:600;color:#0b1120;white-space:nowrap;padding:0 3px}
+.seg:hover::after,.seg:focus::after{content:attr(data-tip);position:absolute;bottom:21px;left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:170px;background:#1e293b;border:1px solid #475569;border-radius:5px;padding:2px 7px;font-size:.68rem;line-height:1.35;color:#f1f5f9;pointer-events:none}
+.seg:first-child::after{left:0;transform:none}.seg:last-child::after{left:auto;right:0;transform:none}
+.seg b.nm{padding-right:0}.seg b.pc{padding-left:.28em}
+.seg>span{container-type:inline-size}.seg b.sym{display:none;font-size:.78rem;padding:0}
+@container (max-width:80px){.sg-Photons b.full{display:none}.sg-Photons b.sym{display:inline}}
+@container (max-width:92px){.sg-Neutrinos b.full{display:none}.sg-Neutrinos b.sym{display:inline}}
+.seg:focus-visible>span{box-shadow:inset 0 0 0 2px #fff}
 #sm-open{display:inline-flex;align-items:center;gap:6px;border-color:#6d5bd0;color:#ddd6fe;padding:3px 9px}
 #sm-open svg{width:20px;height:20px;flex:none}
 #sm-open[hidden]{display:none}
@@ -1955,8 +1967,7 @@ ev("uni",1e14,"Last stars fade","+100 Ta","Star formation ceases and low-mass re
 {
 const stack=(label,parts)=>`<div class="bar-lbl">${label}</div><div class="stack" role="img" aria-label="${label}: ${parts.map(p=>p[0]+" "+p[2]).join(", ")}">${parts.map(([n,w,v,c])=>`<span style="flex:${w} 1 0;background:${c}" title="${n}: ${v}"></span>`).join("")}</div><div class="swatches">${parts.map(([n,w,v,c])=>`<span><i style="background:${c}"></i>${n} ${v}</span>`).join("")}</div>`;
 const DE="#3987e5",DM="#c98500",OM="#199e70",PH="#9085e9",NU="#d55181";
-const composition=stack("Today (share of all energy)",[["Dark energy",68.3,"≈68%",DE],["Dark matter",26.8,"≈27%",DM],["Ordinary matter",4.9,"≈5%",OM]])
- +stack("At 380,000 years, when the CMB was released (approx.)",[["Dark matter",63,"≈63%",DM],["Ordinary matter",12,"≈12%",OM],["Photons",15,"≈15%",PH],["Neutrinos",10,"≈10%",NU]]);
+const composition=stack("Share of all energy today",[["Dark energy",68.3,"≈68%",DE],["Dark matter",26.8,"≈27%",DM],["Ordinary matter",4.9,"≈5%",OM]]);
 
 const size=`<svg viewBox="0 0 340 212" role="img" aria-label="We sit at the centre of a sphere of radius about 46.5 billion light-years; the Hubble radius is about 14.4 billion light-years">
 <circle cx="170" cy="98" r="90" fill="rgba(144,133,233,.10)" stroke="#9085e9" stroke-width="2"/>
@@ -2043,7 +2054,7 @@ const epochs=[
  ["< 10⁻⁴³ s","> 10³² K","Planck epoch","Quantum gravity is needed and there is no tested theory. All four forces may have been one.",SP],
  ["~10⁻⁴³ s","~10³² K","Gravity separates","The other three forces are presumed still unified (hypothetical).",SP],
  ["~10⁻³⁶ s","~10²⁸ K","Strong force separates","End of the proposed grand unification (GUT) era (hypothetical).",SP],
- ["~10⁻³⁶–10⁻³² s","reheats after","Cosmic inflation","Space expands by a factor of at least 10²⁶. Quantum fluctuations become the seeds of galaxies. Leading model, timing uncertain.",SP],
+ ["~10⁻³⁶–10⁻³² s","not well defined","Cosmic inflation","Space expands by a factor of at least 10²⁶. Quantum fluctuations become the seeds of galaxies. Leading model, timing uncertain.",SP],
  ["~10⁻¹² s","~10¹⁵ K","Electroweak splitting","The Higgs field takes a non-zero value: electromagnetism and the weak force become distinct; W, Z, quarks and charged leptons gain mass. Tested at collider energies.",MK],
  ["10⁻¹²–10⁻⁵ s","> 2×10¹² K","Quark–gluon plasma","Quarks and gluons move freely. A tiny excess of matter over antimatter (about 1 part in a billion), of unknown origin, must exist by now.",MK],
  ["~10⁻⁵ s","~2×10¹² K","Protons and neutrons form","Quarks are confined into hadrons. Most hadrons and antihadrons annihilate, leaving the small matter excess.",MK],
@@ -2052,16 +2063,29 @@ const epochs=[
  ["~3–20 min","~10⁹–3×10⁸ K","First nuclei","Big Bang nucleosynthesis: by mass about 75% hydrogen and 25% helium-4, with traces of deuterium, helium-3 and lithium.",BU],
  ["~50,000 yr","~9,000 K","Matter overtakes radiation","Dark-matter clumps can now grow steadily.","#3987e5"],
  ["~380,000 yr","~3,000 K","First atoms","Electrons join nuclei; light travels freely and is seen today as the CMB.","#3987e5"],
- ["~100–200 Myr","","First stars","Gas falls into dark-matter halos and ignites, forging heavier elements.","#3987e5"],
- ["~0.3–1 Gyr","","Galaxies assemble","Small galaxies merge into larger ones, then groups, clusters and the cosmic web.","#3987e5"]];
+ ["~100–200 Myr","~85–55 K","First stars","Gas falls into dark-matter halos and ignites, forging heavier elements.","#3987e5"],
+ ["~0.3–1 Gyr","~40–20 K","Galaxies assemble","Small galaxies merge into larger ones, then groups, clusters and the cosmic web.","#3987e5"],
+ ["~10 Gyr","~3.5 K","Dark energy overtakes matter","About 3.5 billion years ago. The expansion had already started to speed up a few billion years earlier.","#3987e5"],
+ ["13.8 Gyr","2.7 K","Today","Expansion is accelerating, and dark energy dominates.","#3987e5"]];
+const SYM={Photons:"γ",Neutrinos:"ν"};
+const mini=(what,parts)=>`<div class="mix" role="group" aria-label="${what}">${parts.map(([n,w,v,c,extra])=>`<span class="seg${SYM[n]?" sg-"+n:""}" tabindex="0" style="flex:${w} 1 0;--c:${c}" data-tip="${n} ${v}${extra||""}" aria-label="${n} ${v}${extra||""}"><span><i></i>${SYM[n]?`<b class="full">${n} ${v}</b><b class="sym" aria-hidden="true">${SYM[n]}</b>`:`<b class="nm">${n}</b><b class="pc">${v}</b>`}</span></span>`).join("")}</div>`;
+const all="Share of all energy",tiny=" (matter: only a trace)";
+const MIX={
+ "Electrons and positrons annihilate":mini(all,[["Photons",59,"≈59%",PH,tiny],["Neutrinos",41,"≈41%",NU,tiny]]),
+ "Matter overtakes radiation":mini(all,[["Dark matter",42,"≈42%",DM],["Ordinary matter",8,"≈8%",OM],["Photons",30,"≈30%",PH],["Neutrinos",20,"≈20%",NU]]),
+ "First atoms":mini(all,[["Dark matter",63,"≈63%",DM],["Ordinary matter",12,"≈12%",OM],["Photons",15,"≈15%",PH],["Neutrinos",10,"≈10%",NU]]),
+ "Dark energy overtakes matter":mini(all,[["Dark energy",50,"≈50%",DE],["Dark matter",42,"≈42%",DM],["Ordinary matter",8,"≈8%",OM]]),
+ "Today":mini(all,[["Dark energy",68,"≈68%",DE],["Dark matter",27,"≈27%",DM],["Ordinary matter",5,"≈5%",OM]])};
 const head=`<div class="ep ep-head"><div>Time<small>temperature</small></div><div class="ep-f">${[["Gravity",14],["Strong",38],["Weak",62],["Electro&shy;magnetic",86]].map(([n,x])=>`<span style="left:${x}%">${n.replace("&shy;","")}</span>`).join("")}</div><div class="ep-s">Structures</div><div class="ep-t">What happens</div></div>`;
-const chart=`<div class="epochs">${head}${epochs.map(([t,T,n,d],i)=>`<div class="ep${i>=5?" built":""}${i===5?" first":""}${i===13?" last":""}"><div class="ep-time">${t}<small>${T}</small></div><div class="ep-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lanes[i]||four}</svg>${tag[i]?`<em style="left:${tag[i][1]}%">${tag[i][0]}</em>`:""}</div><div class="ep-s">${made[i]||""}</div><div class="ep-t"><b>${n}</b><br>${d}</div></div>`).join("")}</div>`;
+const chart=`<div class="epochs">${head}${epochs.map(([t,T,n,d],i)=>`<div class="ep${i>=5&&i<=13?" built":""}${i===5?" first":""}${i===13?" last":""}"><div class="ep-time">${t}<small>${T}</small></div><div class="ep-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lanes[i]||four}</svg>${tag[i]?`<em style="left:${tag[i][1]}%">${tag[i][0]}</em>`:""}</div><div class="ep-s">${made[i]||""}</div><div class="ep-t"><b>${n}</b><br>${d}${MIX[n]||""}</div></div>`).join("")}</div>`;
 
 Object.assign(E.find(x=>x.title==="Big Bang"),{cards:[
  {h:"The first instants: forces, structures and events on one time axis",wide:true,fig:chart,rows:[
   "Read downwards. Rows share the same moment across all columns; row height is not proportional to time.",
   "Dashed and dotted force lines are unconfirmed theory; only the electroweak split is experimentally established.",
   "Times before about 10⁻¹² s are extrapolation; times and temperatures are order-of-magnitude.",
+  "Bars show each component’s share of all energy (γ photons, ν neutrinos). Point at or tap a segment to read it; values are approximate.",
+  "From “First stars” on, the temperature is that of the background radiation, not of stars or gas.",
   "Each structure could form only once the universe was cool enough that collisions no longer tore it apart."]}
 ]});
 }
