@@ -79,6 +79,7 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
 .sub-group{margin-top:7px;font-weight:700;color:#38bdf8}
 .sub-ev{margin-top:3px}
 .sub-ev-link{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:3px}
+.sub-ev-d{font-size:.82em;color:#94a3b8}
 .sub-ev-link:hover,.sub-ev-link:focus-visible{color:#e0f2fe;text-decoration:underline;outline:none}
 .sub-ev-link:focus-visible{box-shadow:0 0 0 2px #1d4ed8}
 #panel.collapsed #panel-body{display:none}
@@ -145,6 +146,7 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
 .seg:first-child::after{left:0;transform:none}.seg:last-child::after{left:auto;right:0;transform:none}
 .seg b.nm{padding-right:0}.seg b.pc{padding-left:.28em}
 .seg>span{container-type:inline-size}.seg b.sym{display:none;font-size:.78rem;padding:0}
+@container (max-width:88px){.sg-Ordinary b.full{display:none}.sg-Ordinary b.sym{display:inline}}
 @container (max-width:80px){.sg-Photons b.full{display:none}.sg-Photons b.sym{display:inline}}
 @container (max-width:92px){.sg-Neutrinos b.full{display:none}.sg-Neutrinos b.sym{display:inline}}
 .seg:focus-visible>span{box-shadow:inset 0 0 0 2px #fff}
@@ -209,6 +211,27 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
 .mol-line{margin-top:8px;font-size:.78rem;line-height:1.6;color:#94a3b8}.mol-line strong{color:#cbd5e1}
 .mol-line button{display:inline;background:none;border:0;padding:0;font:inherit;color:#6ee7b7;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 @media(max-width:640px){#mol-dialog{width:100vw;height:100dvh;border:0;border-radius:0}#mol-tabs{gap:4px;padding:6px 8px}}
+
+.fx{cursor:help;border-radius:4px;padding:1px 6px;margin:1px 0;display:inline-block;border-bottom:1px dotted var(--fc);color:var(--fc);background:var(--fb);transition:background .12s}
+.fx:hover,.fx:focus-visible{background:var(--fh);outline:none}
+.formula-box .fx.math-item{display:inline-flex}
+.fx[hidden],.formula-box .eq-steps.fx[hidden]{display:none!important}
+.formula-box .eq-steps.fx{display:block;margin-top:6px}
+.formula-box button.fx{border:0;border-bottom:1px dotted var(--fc);font:inherit;color:var(--fc);background:var(--fb);text-align:left}
+.fx-rx{--fc:#86efac;--fb:rgba(34,197,94,.10);--fh:rgba(34,197,94,.24)}
+.fx-nuc{--fc:#fdba74;--fb:rgba(249,115,22,.11);--fh:rgba(249,115,22,.26)}
+.fx-law{--fc:#93c5fd;--fb:rgba(59,130,246,.11);--fh:rgba(59,130,246,.26)}
+.fx-eng{--fc:#fde68a;--fb:rgba(245,158,11,.11);--fh:rgba(245,158,11,.26)}
+.fx-math{--fc:#d8b4fe;--fb:rgba(168,85,247,.11);--fh:rgba(168,85,247,.26)}
+.fx-bio{--fc:#f9a8d4;--fb:rgba(236,72,153,.10);--fh:rgba(236,72,153,.24)}
+.fx-qual{--fc:#cbd5e1;--fb:rgba(148,163,184,.10);--fh:rgba(148,163,184,.22)}
+.fx-steps{display:block;white-space:pre-line}
+#fxtip{position:fixed;z-index:9999;display:none;max-width:340px;pointer-events:none;background:#0f172a;border:1px solid #475569;border-top:3px solid var(--fc,#38bdf8);border-radius:7px;padding:8px 10px;font:12px/1.4 system-ui,sans-serif;color:#e2e8f0;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#fxtip .t-type{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--fc);font-weight:700}
+#fxtip .t-lab{font-size:.84rem;font-weight:700;color:#f8fafc;margin:1px 0 4px}
+#fxtip .t-h{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin:5px 0 1px}
+#fxtip ul{margin:0;padding-left:15px}#fxtip li{margin:1px 0}
+#fxtip b{color:var(--fc);font-weight:600}
 </style>
 </head>
 <body>
@@ -224,7 +247,7 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
     <span>Drag to pan · Ctrl/Shift + wheel or pinch to zoom · tap a dot or line (tap a ▸ life line to expand its branches) · +n = more points in the explanation</span>
   </div>
   <div class="key" id="eraleg">
-    <span>Year-axis fill = share of total axis span</span><span class="eragrad" aria-hidden="true"></span><span>0%</span><span class="eranote">→</span><span>100%</span><span class="eranote">Holocene split: 11.7 ka–1500 CE and 1500 CE–Now</span>
+    <span>Interval’s share of the total time span (logarithmic).</span><span class="eragrad" aria-hidden="true"></span><span>0%</span><span class="eranote">→</span><span>100%</span>
   </div>
 </header>
 <div id="axiswrap">
@@ -1849,7 +1872,7 @@ function br(sec,id,name,color,start,parent,o={}){B.push({sec,id,name,color,start
 br("cos","uni","Universe","#a78bfa",Ga(13.8),null,{f:1e14,wiki:"Universe",d:"Space, time, energy, and matter from the hot Big Bang onward."});
 br("cos","mw","Milky Way","#c4b5fd",Ga(13.6),"uni",{f:1e14,wiki:"Milky_Way",sketch:"milkyway",d:"Our barred spiral galaxy began assembling early in cosmic history and grew by accreting gas and merging with smaller galaxies."});
 br("cos","sun","Sun","#fbbf24",Ga(4.57),"mw",{f:1e14,wiki:"Sun",sketch:"solar",d:"A G-type main-sequence star that condensed from a dense interstellar cloud inside the Milky Way, fusing hydrogen into helium in its core."});
-br("cos","earth","Earth","#38bdf8",Ga(4.54),"sun",{f:7.6e9,fx:1,wiki:"Earth",sketch:"earth",d:"Rocky planet formed in the Sun's protoplanetary disc. Whether the expanding red-giant Sun eventually engulfs Earth remains uncertain."});
+br("cos","earth","Earth","#38bdf8",Ga(4.54),"sun",{f:7.6e9,fx:1,wiki:"Earth",sketch:"earth",d:"Rocky planet formed in the Sun's protoplanetary disc."});
 
 br("cos","dep","Rocks & deposits","#94a3b8",Ga(2.5),null,{m:1,band:1,wiki:"Sedimentary_rock",d:"Main intervals when major rock and fuel deposits were laid down. Tap a bar for details."});
 
@@ -2067,8 +2090,8 @@ const epochs=[
  ["~0.3–1 Gyr","~40–20 K","Galaxies assemble","Small galaxies merge into larger ones, then groups, clusters and the cosmic web.","#3987e5"],
  ["~10 Gyr","~3.5 K","Dark energy overtakes matter","About 3.5 billion years ago. The expansion had already started to speed up a few billion years earlier.","#3987e5"],
  ["13.8 Gyr","2.7 K","Today","Expansion is accelerating, and dark energy dominates.","#3987e5"]];
-const SYM={Photons:"γ",Neutrinos:"ν"};
-const mini=(what,parts)=>`<div class="mix" role="group" aria-label="${what}">${parts.map(([n,w,v,c,extra])=>`<span class="seg${SYM[n]?" sg-"+n:""}" tabindex="0" style="flex:${w} 1 0;--c:${c}" data-tip="${n} ${v}${extra||""}" aria-label="${n} ${v}${extra||""}"><span><i></i>${SYM[n]?`<b class="full">${n} ${v}</b><b class="sym" aria-hidden="true">${SYM[n]}</b>`:`<b class="nm">${n}</b><b class="pc">${v}</b>`}</span></span>`).join("")}</div>`;
+const SYM={Photons:"γ",Neutrinos:"ν","Ordinary matter":"B"};
+const mini=(what,parts)=>`<div class="mix" role="group" aria-label="${what}">${parts.map(([n,w,v,c,extra])=>`<span class="seg${SYM[n]?" sg-"+n.split(" ")[0]:""}" tabindex="0" style="flex:${w} 1 0;--c:${c}" data-tip="${n} ${v}${extra||""}" aria-label="${n} ${v}${extra||""}"><span><i></i>${n==="Photons"||n==="Neutrinos"?`<b class="full">${n} ${v}</b>`:`<b class="full nm">${n}</b><b class="full pc">${v}</b>`}${SYM[n]?`<b class="sym" aria-hidden="true">${SYM[n]}</b>`:""}</span></span>`).join("")}</div>`;
 const all="Share of all energy",tiny=" (matter: only a trace)";
 const MIX={
  "Electrons and positrons annihilate":mini(all,[["Photons",59,"≈59%",PH,tiny],["Neutrinos",41,"≈41%",NU,tiny]]),
@@ -2081,10 +2104,7 @@ const chart=`<div class="epochs">${head}${epochs.map(([t,T,n,d],i)=>`<div class=
 
 Object.assign(E.find(x=>x.title==="Big Bang"),{cards:[
  {h:"The first instants: forces, structures and events on one time axis",wide:true,fig:chart,rows:[
-  "Read downwards. Rows share the same moment across all columns; row height is not proportional to time.",
-  "Dashed and dotted force lines are unconfirmed theory; only the electroweak split is experimentally established.",
-  "Times before about 10⁻¹² s are extrapolation; times and temperatures are order-of-magnitude.",
-  "Bars show each component’s share of all energy (γ photons, ν neutrinos). Point at or tap a segment to read it; values are approximate.",
+  "Bars show each component’s share of all energy (γ photons, ν neutrinos, B baryons, i.e. ordinary matter). Point at or tap a segment to read it; values are approximate.",
   "From “First stars” on, the temperature is that of the background radiation, not of stars or gas.",
   "Each structure could form only once the universe was cool enough that collisions no longer tore it apart."]}
 ]});
@@ -2194,7 +2214,7 @@ ev("com",CE(1450),"Printing press","~1450","Movable type, reusable characters, i
 ev("kno",CE(1687),"Motion & gravitation","1687","Mathematical laws describe inertia, acceleration and the attraction between masses. They provide the basis for predicting trajectories and designing machines, bridges, engines, artillery and spacecraft; the same framework later connects to orbital mechanics.",1,0,{wiki:"Newton's_law_of_universal_gravitation",eqHtml:`<div class="math-row"><span class="math-item"><span class="vec">F</span> = <i>m</i> · <span class="vec">a</span></span><span>|</span><span class="math-item"><i>F</i> = <i>G</i> · <span class="frac"><span class="frac-num"><i>m</i><sub>1</sub> · <i>m</i><sub>2</sub></span><span class="frac-den"><i>r</i><sup>2</sup></span></span></span></div>`,sketch:"cannon"});
 ev("kno",CE(1859),"Evolution theory","1859","Evolution by natural selection explains how inherited variation and differential reproduction change populations over generations. It provides a framework for understanding adaptation, biodiversity, selective breeding and the development of resistance to medicines and pesticides.",1,0,{wiki:"On_the_Origin_of_Species",sketch:"darwin"});
 ev("kno",CE(1865),"Electromagnetism","1865","Electric and magnetic fields are described as parts of one theory, with changing fields propagating as electromagnetic waves. This framework underpins generators, motors, transformers, radio, radar, antennas, optical technologies and electrical power systems.",1,0,{wiki:"Maxwell's_equations",eqHtml:`<div class="math-grid"><span class="math-item">∇ · <span class="vec">E</span> = <span class="frac"><span class="frac-num"><i>ρ</i></span><span class="frac-den"><i>ε</i><sub>0</sub></span></span></span><span class="math-item">∇ · <span class="vec">B</span> = 0</span><span class="math-item">∇ × <span class="vec">E</span> = −<span class="frac"><span class="frac-num">∂<span class="vec">B</span></span><span class="frac-den">∂<i>t</i></span></span></span><span class="math-item">∇ × <span class="vec">B</span> = <i>μ</i><sub>0</sub><span class="vec">J</span> + <i>μ</i><sub>0</sub><i>ε</i><sub>0</sub><span class="frac"><span class="frac-num">∂<span class="vec">E</span></span><span class="frac-den">∂<i>t</i></span></span></span></div>`,sketch:"emwave"});
-ev("kno",CE(1905),"Relativity","1905","Space and time are linked, and measurements of time depend on motion and gravity; mass and energy are equivalent. The theory is important for high-speed particle physics and for precision satellite navigation, whose clocks require relativistic corrections.",1,0,{wiki:"Theory_of_relativity",eq:"E = mc²  |  G_μν + Λg_μν = (8πG/c⁴) T_μν",sketch:"spacetime"});
+ev("kno",CE(1905),"Relativity","1905","Space and time are linked, and measurements of time depend on motion and gravity; mass and energy are equivalent. The theory is important for high-speed particle physics and for precision satellite navigation, whose clocks require relativistic corrections.",1,0,{wiki:"Theory_of_relativity",eqHtml:`<div class="math-grid"><span class="math-item"><i>E</i> = <i>m</i><i>c</i><sup>2</sup></span><span class="math-item"><i>γ</i> = 1 / √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)</span><span class="math-item">Δ<i>t</i>′ = <i>γ</i> Δ<i>t</i></span><span class="math-item"><i>G</i><sub>μν</sub> + Λ<i>g</i><sub>μν</sub> = <span class="frac"><span class="frac-num">8π<i>G</i></span><span class="frac-den"><i>c</i><sup>4</sup></span></span> <i>T</i><sub>μν</sub></span></div>`,sketch:"spacetime"});
 ev("kno",CE(1911),"Atomic structure","1911","Matter is understood as a small, dense nucleus surrounded by electrons occupying quantised states. This model explains chemical behaviour and bonding, and provides the foundation for nuclear energy, radiation technologies and semiconductor physics.",1,0,{wiki:"Rutherford_model",sketch:"goldfoil"});
 ev("kno",CE(1932),"Subatomic particles","1897–1932","The discovery of the electron, proton and neutron reveals that atoms have internal structure. These particles and their interactions establish the foundations of atomic, nuclear and particle physics and explain electrical conduction and chemical behaviour.",1,0,{wiki:"Subatomic_particle",sketch:"nucleus"});
 ev("kno",CE(1953),"DNA structure","1953","DNA is a double-stranded molecule whose paired bases store hereditary information. Understanding its structure makes it possible to interpret genes, develop sequencing methods, identify inherited variation and build modern genetic engineering tools.",1,0,{wiki:"DNA",sketch:"dna"});
@@ -2408,7 +2428,7 @@ ev("kno",CE(1911),"Superconductivity","1911","Some materials, when cooled below 
 ev("kno",CE(1926),"Quantum mechanics","1900–1927","Quantum theory begins with the quantisation of energy and develops into a mathematical framework for atoms, electrons, chemical bonds and light. The theory explains atomic spectra and underpins semiconductors, transistors, lasers, LEDs, magnetic materials and many modern sensors.",1,0,{wiki:"Quantum_mechanics",eq:"iℏ ∂ψ/∂t = Ĥψ",sketch:"blackbody"});
 ev("kno",CE(1974),"Standard Model of particle physics","1964–2012","The Standard Model describes matter through quarks and leptons and three fundamental interactions carried by force particles. Its framework incorporates electromagnetic, weak and strong interactions; the Higgs boson discovery in 2012 confirmed the mechanism that gives many elementary particles mass. Gravity and dark matter remain outside the model.",1,0,{wiki:"Standard_Model",sketch:"particle"});
 ev("kno",CE(1905),"Photoelectric effect","observed 1887; explained 1905","Light can transfer energy in discrete photons, ejecting electrons from a material when its frequency exceeds a threshold. This shows the particle-like behaviour of light and underpins photodetectors, photodiodes, light meters, image sensors and photovoltaic solar cells.",1,0,{wiki:"Photoelectric_effect",sketch:"photoelectric"});
-ev("kno",CE(1955),"Atomic clocks","1955 onward","Atomic clocks use the highly stable frequency of a transition between atomic energy levels as a time reference. They establish precise standards for time and frequency and are essential to satellite navigation, telecommunications synchronisation, precision geodesy and tests of fundamental physics.",1,0,{wiki:"Atomic_clock",sketch:"clockatom"});
+ev("kno",CE(2015),"Gravitational wave observation","2015; first detected 14 Sep 2015","Ripples in spacetime from merging black holes and neutron stars were detected directly by the LIGO laser interferometers, confirming a prediction of general relativity. The signals reveal massive objects that emit no light and opened gravitational-wave astronomy; a neutron-star merger in 2017 was also seen across the electromagnetic spectrum.",1,0,{wiki:"Gravitational_wave",eq:"Strain: h = 2ΔL / L   (GW150914 peak h ≈ 10⁻²¹; LIGO arms L = 4 km)"}); ev("kno",CE(1955),"Atomic clocks","1955 onward","Atomic clocks use the highly stable frequency of a transition between atomic energy levels as a time reference. They establish precise standards for time and frequency and are essential to satellite navigation, telecommunications synchronisation, precision geodesy and tests of fundamental physics.",1,0,{wiki:"Atomic_clock",sketch:"clockatom"});
 
 ev("kno",CE(1789),"Chemical revolution","1770s–1789","Quantitative experiments establish that chemical reactions conserve total mass and replace the phlogiston explanation of combustion with reactions involving oxygen. Careful weighing, systematic nomenclature and the identification of elements turn chemistry into a quantitative science and support stoichiometry, industrial chemical control and modern analytical methods.",1,0,{wiki:"Chemical_revolution"});
 ev("kno",CE(1808),"Atomic theory and stoichiometry","1803–1811","Matter is described as elements made of atoms that combine in fixed whole-number ratios. Laws of definite and multiple proportions, atomic weights and the molecular hypothesis make it possible to calculate reaction quantities and infer chemical formulas, providing the basis for chemical equations, industrial formulation and the periodic system.",1,0,{wiki:"Atomic_theory"});
@@ -2684,7 +2704,7 @@ const LINKS=[ // [earlier, later, year the link leaves the earlier line, year it
  ["Photoelectric effect","Photodiode",1905,1950],
  ["Photoelectric effect","Solar panels",1905,1954],
  ["Photoelectric effect","CCD image sensor",1905,1969],
- ["Atomic clocks","GPS and satellite navigation",1967,1974],
+ ["Atomic clocks","GPS and satellite navigation",1967,1974],["Relativity","Gravitational wave observation",1915,2015],["Laser","Gravitational wave observation",1960,2015],
  ["Chemical revolution","Periodic table",1789,1869],
  ["Chemical revolution","Atomic theory and stoichiometry",1789,1803],
  ["Atomic theory and stoichiometry","Periodic table",1811,1869],
@@ -3053,7 +3073,7 @@ const SPANS={
  "DNA as hereditary material":[1944,1952],
  "Nuclear magnetic resonance (NMR)":[1946,1977,"to magnetic-resonance imaging"],
  "Information theory":[1948,1993,"to near-limit error-correcting codes"],
- "Atomic clocks":[1955,null],
+ "Atomic clocks":[1955,null],"Gravitational wave observation":[1974,null,"pulsar evidence to LIGO–Virgo–KAGRA"],
  "Laser":[1960,null],
  "Genetic code and molecular biology":[1958,1966],
  "Recombinant DNA technology":[1972,1973],
@@ -3388,7 +3408,8 @@ const DEVELOPMENT_MILESTONES={
   [1946,"Bloch and Purcell demonstrate NMR","Nuclear_magnetic_resonance"],[1950,"Chemical-shift NMR spectroscopy","Nuclear_magnetic_resonance_spectroscopy"],[1973,"First MRI image","Magnetic_resonance_imaging"],[1977,"First human MRI scan","Magnetic_resonance_imaging"]],
  "Information theory":[
   [1948,"Shannon publishes information theory","Information_theory"],[1949,"Hamming error-correcting code","Hamming_code"],[1954,"Early practical error-correcting codes","Error_correction_code"],[1993,"Turbo codes introduced","Turbo_code"]],
- "Atomic clocks":[
+ "Gravitational wave observation":[[1974,"Hulse–Taylor pulsar shows orbital decay","PSR_B1913+16"],[2015,"LIGO detects GW150914","First_observation_of_gravitational_waves"],[2017,"GW170817 neutron-star merger seen in light and gravity","GW170817"]],
+  "Atomic clocks":[
   [1955,"First practical caesium atomic clock","Atomic_clock"],[1967,"SI second defined using caesium transition","Second"],[1972,"Atomic time supports satellite navigation","GPS_time"],[2010,"Optical atomic clocks achieve new precision","Optical_clock"]],
  "Laser":[
   [1960,"Maiman's first working ruby laser","Laser"],[1962,"Semiconductor laser demonstrated","Laser_diode"],[1970,"Room-temperature continuous-wave diode laser","Laser_diode"],[1980,"Fibre-laser development","Fiber_laser"],[2010,"High-power ultrafast lasers mature","Ultrashort_pulse_laser"]],
@@ -3538,11 +3559,11 @@ const NEST={
 })();
 
 /* ---------- scales ---------- */
-const ANCH=[Ga(13.8),Ga(13.6),Ga(4.567),Ga(4.031),Ga(2.5),Ga(1.6),Ga(1),Ma(538.8),Ma(251.9),Ma(66),Ma(23),Ma(2.58),ka(11.7),CE(1500),0,1e9,1e10,1e14];
-const TICKN=["13.8 Ga","13.6 Ga","4.57 Ga","4.03 Ga","2.5 Ga","1.6 Ga","1 Ga","539 Ma","252 Ma","66 Ma","23 Ma","2.6 Ma","9700 BCE","1500 CE","Now","+1 Ga","+10 Ga","+100 Ta"];
+const ANCH=[Ga(13.8),Ga(13.6),Ga(4.567),Ga(4),Ga(2.5),Ga(1.6),Ga(1),Ma(538.8),Ma(251.9),Ma(66),Ma(23),Ma(2.58),ka(11.7),CE(1500),0,1e9,1e10,1e14];
+const TICKN=["13.8 Ga","13.6 Ga","4.57 Ga","4 Ga","2.5 Ga","1.6 Ga","1 Ga","539 Ma","252 Ma","66 Ma","23 Ma","2.6 Ma","9700 BCE","1500 CE","Now","+1 Ga","+10 Ga","+100 Ta"];
 /* Named divisions: start, end, full name, short name. Spans without an established name are left blank. */
 const ERAS=[
- [Ga(4.567),Ga(4.031),"Hadean","Had."],[Ga(4.031),Ga(2.5),"Archean","Arch."],
+ [Ga(4.567),Ga(4),"Hadean","Had."],[Ga(4),Ga(2.5),"Archean","Arch."],
  [Ga(2.5),Ga(1.6),"Paleoproterozoic","Paleoprot."],[Ga(1.6),Ga(1),"Mesoproterozoic","Mesoprot."],[Ga(1),Ma(538.8),"Neoproterozoic","Neoprot."],
  [Ma(538.8),Ma(251.9),"Paleozoic","Pz"],[Ma(251.9),Ma(66),"Mesozoic","Mz"],
  [Ma(66),Ma(23),"Paleogene","Pg"],[Ma(23),Ma(2.58),"Neogene","Ng"],[Ma(2.58),ka(11.7),"Pleistocene","Pleist."],
@@ -3976,7 +3997,7 @@ const TECH_SUBAREA_OVERRIDES={
   "Mechanical clock":"Physics","Electromagnetism":"Physics","Relativity":"Physics",
   "Atomic structure":"Physics","Subatomic particles":"Physics","Laser":"Physics",
   "Thermodynamics and energy conservation":"Physics","Superconductivity":"Physics","Quantum mechanics":"Physics",
-  "Standard Model of particle physics":"Physics","Photoelectric effect":"Physics","Atomic clocks":"Physics",
+  "Standard Model of particle physics":"Physics","Photoelectric effect":"Physics","Atomic clocks":"Physics","Gravitational wave observation":"Physics",
   "X-rays":"Physics","Radioactivity":"Physics",
   "Chemical revolution":"Chemistry","Atomic theory and stoichiometry":"Chemistry","Periodic table":"Chemistry",
   "Electrochemistry":"Chemistry","Organic synthesis":"Chemistry","Chemical bonding and molecular structure":"Chemistry",
@@ -4982,7 +5003,7 @@ function show(item){
     mediaEl.classList.remove("has-media");
   }
 
-  $("desc").textContent=item.d+(isB&&parent?` Branches from: ${parent.name}.`:"");
+  $("desc").textContent=item.d;
 
   // Keep the formula element in its original DOM position. Rebuild only the
   // supplemental content, so switching between events cannot detach or erase
@@ -5004,6 +5025,7 @@ function show(item){
   }
   else if(item.eq){formulaEl.textContent=item.eq;formulaEl.style.display="block";formulaEl.style.whiteSpace="pre-line"}
   else{formulaEl.style.display="none"}
+  if(formulaEl.style.display!=="none"&&window.fxDecorate)window.fxDecorate(item,formulaEl);
 
   if(item.sections){
     const w=document.createElement("div");w.className="pop-sections";
@@ -5076,7 +5098,7 @@ function show(item){
     for(const e of others){
       const row=document.createElement("div");row.className="sub-ev";
       const go=document.createElement("button");go.type="button";go.className="sub-ev-link";
-      go.textContent=`${e.title} (${e.date}): ${e.d}`;go.title=`Focus ${e.title} in the tree`;
+      go.textContent=`${e.title} (${e.date}): `;{const ds=document.createElement("span");ds.className="sub-ev-d";ds.textContent=e.d;go.appendChild(ds)}go.title=`Focus ${e.title} in the tree`;
       go.addEventListener("click",()=>focusEvent(e));row.appendChild(go);
       extras.appendChild(row);
     }
@@ -5346,6 +5368,124 @@ const luca=branch("luca"),ev=E.find(e=>e.title==="Life (LUCA)");
 luca.molecules="amino";
 if(ev){ev.molLinks=luca.molLinks;ev.molecules=luca.molecules}
 }
+</script>
+<script>
+(function(){
+const TYPES={rx:"Chemical reaction",nuc:"Nuclear / atomic process",law:"Physical law",eng:"Engineering / empirical relation",math:"Mathematics & information",bio:"Biology & genetics",qual:"Qualitative summary"};
+const R=(re,type,label,vars,ass)=>({re,type,label,vars:vars?vars.split(";").map(x=>x.trim()):[],ass:ass?ass.split(";").map(x=>x.trim()):[]});
+const RULES=[
+R(/Friedmann/,"law","Hubble rate (Friedmann cosmology)","H(t)=expansion rate at time t;a(t)=cosmic scale factor;ȧ=da/dt","Homogeneous, isotropic universe;General relativity with ΛCDM contents (matter, radiation, dark energy)"),
+R(/ä\s*\/\s*a\s*>/,"law","Accelerating expansion condition","ä=second time derivative of scale factor;a=scale factor;w=dark-energy equation of state (pressure/density)","w≈−1 means a cosmological constant;Dark energy dominates today"),
+R(/ΔF\s*≈/,"eng","CO₂ combustion and radiative forcing","ΔF=change in radiative forcing (W/m²);C=CO₂ concentration;C₀=reference (pre-industrial) concentration","Logarithmic fit to radiative-transfer models;Valid for moderate changes in CO₂ only"),
+R(/T_CMB|p⁺\s*\+\s*e⁻/,"nuc","Recombination of hydrogen","p⁺=proton;e⁻=electron;H=neutral hydrogen;γ=photon;T_CMB=present background temperature","Occurred at ≈3000 K; the CMB has since cooled by cosmic expansion"),
+R(/¹H.*⁴He|3\s*⁴He|¹²C\s*\+\s*⁴He/,"nuc","Stellar nuclear fusion","¹H=hydrogen nucleus;⁴He=helium-4;e⁺=positron;ν_e=electron neutrino;γ=photon;Z=atomic number","Net reaction summarising multi-step chains (pp chain, triple-alpha);Requires core temperatures of millions to billions of kelvin"),
+R(/²³⁵U/,"nuc","Neutron-induced fission of uranium-235","²³⁵U=uranium-235;n=neutron;MeV=million electron-volts","≈2.5 neutrons per fission is an average;Energy figure is the approximate total released per fission"),
+R(/h\s*=\s*2ΔL/,"law","Gravitational-wave strain","h=dimensionless strain of the wave;ΔL=change in interferometer arm length;L=arm length (4 km for LIGO)","Weak-field wave on flat spacetime;Wave arrives face-on with optimal polarisation"),
+R(/Q\s*=\s*m\s*\(c/,"eng","Heat needed to melt and heat metal","Q=energy (J);m=mass;c=specific heat;ΔT=temperature rise;L_fusion=latent heat of fusion","No heat losses;Constant specific heat over the temperature range"),
+R(/η\s*≤\s*1/,"law","Carnot limit on heat-engine efficiency","η=efficiency;T_cold=cold-reservoir temperature (K);T_hot=hot-reservoir temperature (K)","Ideal reversible engine between two reservoirs;Temperatures in kelvin"),
+R(/L\s*=\s*½\s*ρ/,"eng","Aerodynamic lift","L=lift force;ρ=air density;v=airspeed;S=wing area;C_L=lift coefficient","Steady, subsonic flow;C_L depends on wing shape and angle of attack, and falls at stall"),
+R(/Mass is conserved/,"law","Conservation of mass","Masses in grams of reactants and products","Closed system;Chemical (not nuclear) changes"),
+R(/Faraday/,"law","Faraday's law of electrolysis","m=mass deposited;Q=total charge;M=molar mass;z=electrons per ion;F=Faraday constant ≈96,485 C/mol","100% current efficiency;Single electrode reaction"),
+R(/Arrhenius/,"law","Arrhenius equation (reaction rate)","k=rate constant;A=pre-exponential factor;Eₐ=activation energy;R=gas constant;T=absolute temperature","Single dominant mechanism;Eₐ and A roughly constant over the temperature range"),
+R(/ΔU\s*=\s*Q/,"law","First and second laws of thermodynamics","ΔU=change in internal energy;Q=heat added;W=work done by the system;ΔS=entropy change","Closed system for the first law;ΔS≥0 applies to isolated systems"),
+R(/E_k,max/,"law","Einstein photoelectric equation","E_k,max=maximum kinetic energy of ejected electron;h=Planck constant;f=light frequency;φ=work function of the metal","Single-photon absorption;Emission occurs only if hf>φ"),
+R(/Eₙ\s*=\s*−13\.6/,"law","Hydrogen energy levels (Bohr model)","Eₙ=energy of level n;n=principal quantum number (1, 2, 3…)","Single-electron atom;Non-relativistic; ignores fine structure"),
+R(/N\(t\)|t½\s*=/,"law","Radioactive decay law","N(t)=nuclei remaining;N₀=initial nuclei;λ=decay constant;t½=half-life","Large sample of identical nuclei;Decay rate independent of temperature and chemistry"),
+R(/n\s*λ\s*=\s*2\s*d/,"law","Bragg's law","n=diffraction order;λ=X-ray wavelength;d=lattice-plane spacing;θ=glancing angle","Elastic scattering from a regular crystal lattice;Constructive interference only"),
+R(/ω₀\s*=\s*γ/,"law","Larmor frequency","ω₀=precession angular frequency;γ=gyromagnetic ratio of the nucleus;B₀=static magnetic field","Nuclei in a uniform field;Chemical shielding shifts frequency slightly"),
+R(/E₂\s*−\s*E₁/,"law","Stimulated emission condition","h=Planck constant;ν=photon frequency;E₂,E₁=upper and lower energy levels","Population inversion needed for net gain;Resonant cavity provides feedback"),
+R(/sin\s*θ_c/,"law","Critical angle (total internal reflection)","θ_c=critical angle;n_cladding=cladding refractive index;n_core=core refractive index","n_core>n_cladding;Ray travelling inside the core"),
+R(/1\/f\s*=\s*1\/u/,"law","Thin-lens equation","f=focal length;u=object distance;v=image distance","Thin lens, small angles (paraxial rays);Sign convention set by the textbook used"),
+R(/ΔE\s*=\s*h\s*ν/,"law","Atomic-clock transition","ΔE=energy gap of the hyperfine levels;h=Planck constant;ν=transition frequency (defines the second)","Isolated atoms, shielded from fields;Frequency is exact by definition of the SI second"),
+R(/h\s*ν\s*≈\s*E_gap/,"law","LED photon energy","h=Planck constant;ν=photon frequency;E_gap=semiconductor band gap;λ=wavelength","Radiative recombination at the band edge;Real emission has a spread of wavelengths"),
+R(/Aa\s*×/,"bio","Mendelian monohybrid cross","A=dominant allele;a=recessive allele;AA, Aa, aa=genotypes","One gene, complete dominance;Independent segregation, random fertilisation"),
+R(/N\s*=\s*N₀\s*·\s*2ⁿ/,"bio","PCR amplification","N=DNA copies after n cycles;N₀=starting copies;n=number of cycles","100% efficiency each cycle;Real reactions plateau as reagents run out"),
+R(/iℏ/,"law","Time-dependent Schrödinger equation","i=imaginary unit;ℏ=reduced Planck constant;ψ=wavefunction;Ĥ=Hamiltonian (energy operator);t=time","Non-relativistic particles;Isolated, closed quantum system"),
+R(/Attention\(/,"math","Scaled dot-product attention","Q=queries;K=keys;V=values;d_k=key dimension;softmax=normalises scores to weights","Inputs already embedded as vectors;Scaling by √d_k stabilises training"),
+R(/Lift\s*=\s*\(ρ_air/,"law","Buoyant lift (Archimedes)","ρ_air=air density;ρ_gas=lifting-gas density;V=gas volume;g=gravitational acceleration","Still air;Gas and surrounding air at similar pressure"),
+R(/ℰ\s*=\s*−dΦ/,"law","Faraday's law of induction","ℰ=induced EMF;Φ_B=magnetic flux through the circuit;t=time","Single loop (multiply by turns for a coil);Sign given by Lenz's law"),
+R(/^\s*P\s*=\s*V\s*·\s*I/,"law","Electric power","P=power (W);V=voltage;I=current","DC or RMS values with a purely resistive load"),
+R(/Thrust\s*F/,"eng","Jet thrust","F=thrust;ṁ=mass flow rate of air;v_exhaust=exhaust speed;v_flight=flight speed","Ignores fuel mass flow and pressure thrust;Steady flow"),
+R(/Periodic law/,"qual","Periodic law","Z=atomic number;n=electron shell number","Shell filling gives 2n² as a capacity limit;Subshell filling adds exceptions in practice"),
+R(/E\s*=\s*hν\s*≥|I\s*=\s*I_L/,"eng","Photovoltaic cell response","hν=photon energy;E_gap=band gap;I=cell current;I_L=light-generated current;I₀=saturation current;V=voltage;q=electron charge;k=Boltzmann constant;T=temperature","Ideal single-diode model;Photons below the gap are not absorbed"),
+R(/P\s*=\s*½\s*ρ\s*A\s*v³/,"eng","Wind power","P=extracted power;ρ=air density;A=rotor swept area;v=wind speed;Cp=power coefficient","Steady, uniform wind;Betz limit: no turbine can exceed Cp = 16/27 ≈ 0.59"),
+R(/P\s*=\s*η\s*ρ\s*g\s*Q\s*h/,"eng","Hydropower output","P=power;η=overall efficiency;ρ=water density;g=gravity;Q=flow rate;h=head (height drop)","Steady flow;Constant efficiency"),
+R(/Δv\s*=\s*v_e/,"law","Tsiolkovsky rocket equation","Δv=change in velocity;v_e=exhaust speed;m₀=initial mass;m_f=final mass","No gravity or drag losses;Constant exhaust velocity"),
+R(/H\s*=\s*−\s*Σ|B\s*log₂/,"math","Shannon entropy and channel capacity","H=entropy (bits);pᵢ=probability of symbol i;C=channel capacity;B=bandwidth;S/N=signal-to-noise ratio","Memoryless source;Additive white Gaussian noise for the capacity formula"),
+R(/mᵉ\s*mod/,"math","RSA encryption and decryption","m=message;c=ciphertext;e=public exponent;d=private exponent;n=p·q, product of two primes","n is large and hard to factor;Padding is used in practice"),
+R(/f′\(x\)|lim_/,"math","Derivative and Fundamental Theorem of Calculus","f′(x)=derivative;h=small increment;∫ₐᵇ=definite integral from a to b","f is continuous and differentiable on the interval"),
+R(/a²\s*\+\s*b²/,"math","Pythagorean theorem","a, b=legs of the triangle;c=hypotenuse","Right triangle;Flat (Euclidean) geometry"),
+R(/Magnification/,"eng","Telescope magnification","M=angular magnification;f_objective=focal length of objective;f_eyepiece=focal length of eyepiece","Refracting telescope focused at infinity"),
+R(/√\(\(x−xᵢ\)/,"eng","GPS positioning equation","(x,y,z)=receiver position;(xᵢ,yᵢ,zᵢ)=satellite i position;c=speed of light;t_rx, tᵢ=receive and transmit times;δ=receiver clock bias","Four or more satellites solve for x, y, z and δ;Relativistic and atmospheric corrections applied"),
+R(/P\(A\|B\)/,"math","Bayes' theorem","P(A|B)=probability of A given B;P(B|A)=likelihood;P(A)=prior;P(B)=evidence","Events with well-defined probabilities;P(B)>0"),
+R(/Cu\s*\(≈/,"eng","Bronze composition","Cu=copper;Sn=tin;%=approximate mass fraction","Typical historical range; real alloys vary"),
+R(/Fe-silicate|Peat|Kerogen|Evaporating brine|Distillation separates|differentiation/,"qual","Process summary","→=leads to or becomes","Schematic sequence of stages, not a balanced equation"),
+R(/γ\s*=\s*1\s*\//,"law","Lorentz factor (special relativity)","γ=Lorentz factor (≥1);v=relative speed of the two inertial frames;c=speed of light ≈ 299,792,458 m/s","Inertial (non-accelerating) frames;Flat spacetime, no gravity;γ→∞ as v→c"),
+R(/Δt′/,"law","Time dilation (special relativity)","Δt′=time interval measured in the frame where the clock moves;Δt=proper time on the clock's own frame;γ=Lorentz factor","Clock at rest in one inertial frame, observed from another;Constant relative velocity"),
+R(/L\s*=\s*L₀/,"law","Length contraction (special relativity)","L=length measured when the object moves;L₀=proper (rest) length;γ=Lorentz factor","Length measured along the direction of motion only;Inertial frames"),
+R(/x′\s*=/,"law","Lorentz transformation (boost along x)","x, t=coordinates in frame S;x′, t′=coordinates in frame S′;v=speed of S′ along +x;c=speed of light;γ=Lorentz factor","Frames in standard configuration (parallel axes, origins coincide at t=0);Inertial frames only"),
+R(/E²\s*=\s*\(pc\)/,"law","Relativistic energy–momentum relation","E=total energy;p=momentum;m=rest mass;c=speed of light","Free particle in an inertial frame;For photons m=0 so E=pc"),
+R(/E\s*=\s*mc²/,"law","Mass–energy equivalence","E=rest energy;m=rest mass;c=speed of light","Applies to the rest frame of the object;Total energy of a moving body is γmc²"),
+R(/Λg|G_μν/,"law","Einstein field equations (general relativity)","G_μν=Einstein tensor (spacetime curvature);Λ=cosmological constant;g_μν=metric tensor;T_μν=stress–energy tensor;G=gravitational constant;c=speed of light","Spacetime is a smooth curved manifold;Λ term included for dark energy"),
+R(/∇\s*·\s*E/,"law","Gauss's law (electric)","E=electric field;ρ=charge density;ε₀=vacuum permittivity","Classical fields in vacuum or with free charges"),
+R(/∇\s*·\s*B/,"law","Gauss's law for magnetism","B=magnetic field","No magnetic monopoles"),
+R(/∇\s*×\s*E/,"law","Faraday's law (differential form)","E=electric field;B=magnetic field;t=time","Classical electrodynamics"),
+R(/∇\s*×\s*B/,"law","Ampère–Maxwell law","B=magnetic field;E=electric field;J=current density;μ₀=vacuum permeability;ε₀=vacuum permittivity","Classical fields; displacement-current term added by Maxwell"),
+R(/F\s*=\s*m\s*·\s*a/,"law","Newton's second law","F=net force;m=mass;a=acceleration","Inertial frame;Speeds much lower than c; constant mass"),
+R(/F\s*=\s*G/,"law","Newton's law of universal gravitation","F=gravitational force;G=gravitational constant ≈6.674×10⁻¹¹ N·m²/kg²;m₁,m₂=masses;r=separation of centres","Point masses or spherical bodies;Weak fields and low speeds"),
+R(/Calcination|Hydration/,"rx","Portland cement chemistry","→=reacts to give;C-S-H=calcium silicate hydrate (binding gel)","Simplified overall reactions;Kiln near 1450 °C for clinker formation")
+];
+const RX_GENERIC=(title)=>({type:"rx",label:(title||"Process")+": reaction",vars:["→ = reacts to give; ⇌ = reversible reaction","Numbers before species = stoichiometric coefficients (mole ratios)","Text over an arrow (heat, catalyst) = reaction conditions"],ass:["Simplified overall equation; real processes have intermediate steps and side reactions","Conditions (temperature, pressure, catalyst) must be met"]});
+function classify(txt,title){
+  for(const r of RULES) if(r.re.test(txt)) return r;
+  if(/→|⇌/.test(txt)) return RX_GENERIC(title);
+  if(/=|≤|≥|≈/.test(txt)) return {type:"eng",label:(title||"Relation"),vars:[],ass:["Idealised relation; see the description for context"]};
+  return {type:"qual",label:title||"Summary",vars:[],ass:["Qualitative description"]};
+}
+let tip=null;
+function tipEl(){if(!tip){tip=document.createElement("div");tip.id="fxtip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}return tip}
+function build(d){
+  const t=tipEl();t.textContent="";
+  t.style.setProperty("--fc",getComputedStyle(d.el).getPropertyValue("--fc"));
+  const add=(c,x)=>{const e=document.createElement("div");e.className=c;e.textContent=x;t.appendChild(e)};
+  add("t-type",TYPES[d.r.type]);add("t-lab",d.r.label);
+  const list=(h,a)=>{if(!a.length)return;add("t-h",h);const u=document.createElement("ul");for(const v of a){const li=document.createElement("li");const i=v.indexOf("=");if(h==="Variables"&&i>0){const b=document.createElement("b");b.textContent=v.slice(0,i);li.append(b," – "+v.slice(i+1))}else li.textContent=v;u.appendChild(li)}t.appendChild(u)};
+  list("Variables",d.r.vars);list("Key assumptions",d.r.ass);
+}
+function place(x,y){const t=tipEl(),w=t.offsetWidth,h=t.offsetHeight;let l=Math.min(Math.max(6,x-w/2),innerWidth-w-6),tp=y-h-14;if(tp<6)tp=y+20;t.style.left=l+"px";t.style.top=tp+"px"}
+function wire(box){
+  if(box._fx)return;box._fx=1;
+  const find=e=>e.target.closest&&e.target.closest(".fx");
+  box.addEventListener("mouseover",e=>{const f=find(e);if(f&&f._d){build(f._d);tipEl().style.display="block";place(e.clientX,e.clientY)}});
+  box.addEventListener("mousemove",e=>{if(find(e))place(e.clientX,e.clientY)});
+  box.addEventListener("mouseout",e=>{if(find(e))tipEl().style.display="none"});
+  box.addEventListener("focusin",e=>{const f=find(e);if(f&&f._d){build(f._d);tipEl().style.display="block";const b=f.getBoundingClientRect();place(b.left+b.width/2,b.top)}});
+  box.addEventListener("focusout",()=>{tipEl().style.display="none"});
+}
+function mark(el,r){el.classList.add("fx","fx-"+r.type);el.tabIndex=0;el._d={el,r}}
+window.fxDecorate=function(item,box){
+  wire(box);if(tip)tip.style.display="none";
+  box.style.borderLeftColor="";
+  const title=item.title;
+  const items=box.querySelectorAll(".math-item,.chem-stack>div");
+  if(item.eqHtml&&items.length){items.forEach(el=>mark(el,classify(el.textContent,title)));return}
+  if(item.eqHtml){const r=classify(box.textContent,title);const w=document.createElement("span");w.append(...box.childNodes);box.appendChild(w);mark(w,r);return}
+  if(item.eqSteps){
+    const btn=box.querySelector("button"),st=box.querySelector(".eq-steps");
+    if(btn)mark(btn,classify(item.eq,title));
+    if(st)mark(st,classify(item.eqSteps,title));
+    return;
+  }
+  if(item.eq){
+    const parts=item.eq.split(/(\s+\|\s+|\n)/);box.textContent="";box.style.whiteSpace="pre-line";
+    for(const p of parts){
+      if(/^(\s+\|\s+|\n)$/.test(p)){box.append(p==="\n"?"\n":" ");continue}
+      if(!p.trim())continue;
+      const s=document.createElement("span");s.textContent=p;mark(s,classify(p,title));box.appendChild(s);
+    }
+  }
+};
+})();
 </script>
 </body>
 </html>
