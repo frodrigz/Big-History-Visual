@@ -4958,6 +4958,7 @@ function show(item){
   if(sk||ph){
     mediaEl.classList.add("has-media");
     if(ph&&ph.keep)mediaEl.classList.add("both");
+    let pcap=null,scap=null;
     const vis=document.createElement("div");vis.className="media-visual";
     mediaEl.appendChild(vis);
     if(ph){
@@ -4966,7 +4967,7 @@ function show(item){
       img.style.objectPosition=ph.pos||"50% 50%";img.style.display="none";
       img.onload=()=>{
         if(!img.isConnected)return;
-        img.style.display="block";if(img.parentNode)img.parentNode.style.display="block";
+        img.style.display="block";if(img.parentNode)img.parentNode.style.display="block";if(pcap)pcap.style.display="block";
         if(!ph.keep){const sv=vis.querySelector("svg");if(sv)sv.style.display="none";}
         const cap=mediaEl.querySelector(".media-cap");if(cap)cap.textContent=ph.cap||"";
         const nt=mediaEl.querySelector(".media-note");
@@ -4977,6 +4978,7 @@ function show(item){
         if(!img.isConnected)return;
         if(++ci<ph.cands.length){img.src=ph.cands[ci];return}
         img.remove();
+        if(pcap)pcap.remove();if(scap){scap.remove();scap=null;txt.style.display=""}
         mediaEl.classList.remove("both");
         if(!sk){mediaEl.innerHTML="";mediaEl.classList.remove("has-media");}
         if(ph.onFail)ph.onFail();
@@ -4986,11 +4988,13 @@ function show(item){
       link.appendChild(img);
       if(ph.credit){const c=document.createElement("span");c.className="photo-credit";c.textContent="Photo: "+ph.credit+(ph.u?" · click for source":"");link.appendChild(c);link.title=c.textContent}
       vis.appendChild(link);
+      if(ph.keep&&sk){pcap=document.createElement("div");pcap.className="media-cap";pcap.style.display="none";pcap.textContent=ph.cap||"";vis.appendChild(pcap)}
       img.src=ph.cands[0];
     }
     if(sk){
       const holder=document.createElement("div");holder.className="sketch";holder.innerHTML=sk.svg;
       vis.appendChild(holder);
+      if(ph&&ph.keep){scap=document.createElement("div");scap.className="media-cap";scap.textContent=sk.cap||"";vis.appendChild(scap)}
     }
     const txt=document.createElement("div");txt.className="media-text";
     const cap=document.createElement("div");cap.className="media-cap";
@@ -4998,6 +5002,7 @@ function show(item){
     if(ph){
       const nt=document.createElement("div");nt.className="media-note";nt.style.display="none";txt.appendChild(nt);
     }
+    if(scap)txt.style.display="none";
     mediaEl.appendChild(txt);
   }else{
     mediaEl.classList.remove("has-media");
