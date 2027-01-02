@@ -105,6 +105,11 @@ select{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6
 .info-card.wide{grid-column:1/-1}
 .info-card h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;color:#a78bfa}
 .info-card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:0}.info-card dt{color:#94a3b8}.info-card dd{margin:0}.info-card dd span{color:#94a3b8}.info-card dd.sub{grid-column:1/-1;padding-left:10px}.info-card dt.head{grid-column:1/-1}
+.info-card.way-life dl{display:block}
+.info-card.way-life dt{display:inline;color:#94a3b8}.info-card.way-life dt::after{content:": "}
+.info-card.way-life dd{display:inline;margin:0}.info-card.way-life dd:not(.sub)::after{content:"\A";white-space:pre}
+.info-card.way-life dd.sub{display:block;padding-left:10px}.info-card.way-life dd.sub::after{content:"\A";white-space:pre}
+.info-card.way-life dt.head{display:block}.info-card.way-life dt.head::after{content:": "}
 .info-card ul{padding-left:16px;margin-top:5px}.info-card li{margin:2px 0}
 .info-card svg{display:block;width:100%;max-width:440px;height:auto;margin:2px auto}
 .info-card svg text{font-family:system-ui,sans-serif;fill:#e2e8f0}
@@ -4002,12 +4007,12 @@ const WAY_SUB={
 "Sahelanthropus":{"note":" · from fossils","food":"Plant foods (inferred)","repro":"Live birth (inferred)","young":"1 at a time (inferred)","care":"Unknown","life":"Uncertain","death":"Unknown","size":"Uncertain","group":"Unknown","comm":"Unknown","symb":"Unknown","matures":""},
 "Orrorin":{"note":" · from fossils","food":"Fruit and other plants (inferred)","repro":"Live birth (inferred)","young":"1 at a time (inferred)","care":"Unknown","life":"Unknown","death":"Unknown; one bone shows possible carnivore damage","size":"Perhaps chimpanzee-sized","group":"Unknown","comm":"Unknown","symb":"Unknown","matures":""},
 "Ardipithecus":{"note":" · from fossils","food":"Omnivore, mostly plant foods","repro":"Live birth (inferred)","young":"1 at a time (inferred)","care":"Unknown","life":"Unknown","death":"Unknown","size":"About 1.2 m, 50 kg","group":"Social groups, possibly less aggressive (debated)","comm":"Unknown","symb":"Unknown","matures":""}};
-const wayCard=c=>({h:"Way of life"+c.note,kv:[
+const wayCard=c=>({h:"Way of life"+c.note,way:true,kv:[
   ["Food",c.food],
   ["Reproduction",c.repro,[["Offspring",c.young],["Care",c.care]]],
   ["Lifespan",c.life,[...(c.matures?[["Matures",c.matures]]:[]),["Main cause of death",c.death]]],
   ["Size",c.size],
-  ["Organization",[["Group",c.group],["Communication",c.comm],["Symbiosis",c.symb]]]]});
+  ["Organization",c.group,[["Communication",c.comm],["Symbiosis",c.symb]]]]});
 for(const [id,c] of Object.entries(WAY_LINEAGE)){const b=B.find(x=>x.id===id);b.cards=[wayCard(c),...(b.cards||[])]}
 for(const pid in SUBS){for(const r of SUBS[pid])if(WAY_SUB[r.name])r.cards=[wayCard(WAY_SUB[r.name])];delete SUBCACHE[pid]}
 }
@@ -5196,7 +5201,7 @@ function show(item){
   if(item.cards){
     const w=document.createElement("div");w.className="info-cards";
     for(const c of item.cards){
-      const card=document.createElement("section");card.className="info-card"+(c.wide?" wide":"");
+      const card=document.createElement("section");card.className="info-card"+(c.wide?" wide":"")+(c.way?" way-life":"");
       const h=document.createElement("h3");h.textContent=c.h;card.appendChild(h);
       if(c.fig){const f=document.createElement("div");f.innerHTML=c.fig;card.appendChild(f)}
       if(c.kv){const dl=document.createElement("dl");const sub=(label,text)=>{const d=document.createElement("dd"),l=document.createElement("span");d.className="sub";l.textContent=label+": ";d.append(l,text);dl.appendChild(d)};
